@@ -1,0 +1,139 @@
+<!-- zello-cast: {"items":[{"name":"광증","kind":"num"},{"name":"광증_단계","kind":"text"},{"name":"생명력","kind":"num"},{"name":"생명력_단계","kind":"text"},{"name":"자아","kind":"text"},{"name":"환청","kind":"text"},{"name":"접촉_경과","kind":"text"},{"name":"분기점","kind":"text"},{"name":"현재_상태","kind":"text"},{"name":"날짜_시간","kind":"text"},{"name":"날씨_장소","kind":"text"}],"people":["이유진","리안"]} -->
+
+<style>
+*{box-sizing:border-box}
+.status{font-family:'Pretendard Variable',Pretendard,sans-serif;background:#09090b;border:1px solid #d4af37;border-radius:16px;padding:16px;color:#e4e4e7;box-shadow:0 0 20px rgba(0,0,0,.65)}
+.title{text-align:center;color:#d4af37;font-size:11px;letter-spacing:3px;margin-bottom:5px}
+.meta{text-align:center;color:#a1a1aa;font-size:12px;line-height:1.7}
+.section{margin-top:18px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;font-size:13px;font-weight:700}
+.red{color:#ef4444}
+.gold{color:#fbbf24}
+.track{height:8px;padding:2px;border-radius:10px;background:#27272a;overflow:hidden}
+.fill{width:0%;height:100%;border-radius:10px;transition:width .5s ease}
+.redfill{background:linear-gradient(90deg,#7f1d1d,#ef4444);box-shadow:0 0 8px rgba(239,68,68,.4)}
+.goldfill{background:linear-gradient(90deg,#92400e,#fbbf24);box-shadow:0 0 8px rgba(251,191,36,.35)}
+.divider{border-top:1px solid rgba(212,175,55,.25);margin:18px 0 0}
+summary{list-style:none;cursor:pointer;text-align:center;padding:12px 0;font-size:11px;color:#d4af37;outline:none}
+summary::-webkit-details-marker{display:none}
+.arrow{display:inline-block;transition:transform .25s}
+details[open] .arrow{transform:rotate(180deg)}
+.drawer{padding-bottom:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px}
+.cell{min-width:0;padding:9px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+.label{color:#88818e;font-size:10px;margin-bottom:4px}
+.value{color:#e4e4e7;font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.pink{color:#f43f5e}
+.desc{margin-top:2px;padding:12px;border-radius:9px;border-left:2px solid #d4af37;background:rgba(212,175,55,.05);color:#d1d5db;font-size:12px;line-height:1.7;font-style:italic;overflow-wrap:anywhere}
+</style>
+
+<div class="status">
+  <div class="title">✥ CURRENT STATUS ✥</div>
+
+  <div class="meta">
+    <div data-zello="이유진 날짜_시간">날짜 시간</div>
+    <div data-zello="이유진 날씨_장소">날씨 | 장소</div>
+  </div>
+
+  <div class="section">
+    <div class="head red">
+      <span>🥀 잠식하는 광기 <small>[<span data-zello="이유진 광증_단계">안정</span>]</small></span>
+      <span><span id="madness-value">0</span>%</span>
+    </div>
+    <div class="track">
+      <div class="fill redfill" data-gauge="이유진 광증"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="head gold">
+      <span>✨ 성자의 희생 <small>[<span data-zello="리안 생명력_단계">안정</span>]</small></span>
+      <span><span id="life-value">100</span>%</span>
+    </div>
+    <div class="track">
+      <div class="fill goldfill" data-gauge="리안 생명력"></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <details>
+    <summary>[ <span class="arrow">▽</span> 상태 기록부 열람 <span class="arrow">▽</span> ]</summary>
+
+    <div class="drawer">
+      <div class="grid">
+        <div class="cell">
+          <div class="label">발현된 자아</div>
+          <div class="value">👤 <span data-zello="이유진 자아">이유진</span></div>
+        </div>
+
+        <div class="cell">
+          <div class="label">환청의 속삭임</div>
+          <div class="value">👂 <span data-zello="이유진 환청">없음</span></div>
+        </div>
+
+        <div class="cell">
+          <div class="label">마지막 접촉</div>
+          <div class="value">🤝 <span data-zello="이유진 접촉_경과">0일 전</span></div>
+        </div>
+
+        <div class="cell">
+          <div class="label">운명의 분기점</div>
+          <div class="value pink">⌛ <span data-zello="이유진 분기점">D-100</span></div>
+        </div>
+      </div>
+
+      <div class="desc" data-zello="이유진 현재_상태">현재 상태가 기록되지 않았습니다.</div>
+    </div>
+  </details>
+</div>
+
+<script>
+(function(){
+  function num(v){
+    var n=parseFloat(String(v==null?'':v).replace(/[^0-9.-]/g,''));
+    return Number.isFinite(n)?Math.max(0,Math.min(100,n)):null;
+  }
+
+  function update(fields){
+    document.querySelectorAll('[data-zello]').forEach(function(el){
+      var key=el.getAttribute('data-zello');
+
+      if(Object.prototype.hasOwnProperty.call(fields,key)){
+        el.textContent=String(fields[key]);
+      }
+    });
+
+    /* 광증: 값에서 %를 제거하고 기호는 HTML에서 한 번만 표시 */
+    if(Object.prototype.hasOwnProperty.call(fields,'이유진 광증')){
+      var madness=document.getElementById('madness-value');
+      if(madness){
+        madness.textContent=String(fields['이유진 광증']).replace(/%/g,'').trim();
+      }
+    }
+
+    /* 생명력: 값에서 %를 제거하고 기호는 HTML에서 한 번만 표시 */
+    if(Object.prototype.hasOwnProperty.call(fields,'리안 생명력')){
+      var life=document.getElementById('life-value');
+      if(life){
+        life.textContent=String(fields['리안 생명력']).replace(/%/g,'').trim();
+      }
+    }
+
+    /* 게이지 업데이트 */
+    document.querySelectorAll('[data-gauge]').forEach(function(el){
+      var key=el.getAttribute('data-gauge');
+      var value=num(fields[key]);
+      if(value!==null){
+        el.style.width=value+'%';
+      }
+    });
+  }
+
+  if(typeof zello!=='undefined'&&typeof zello.on==='function'){
+    zello.on(function(s){
+      update(s.fields||{});
+    });
+  }
+})();
+</script>
