@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기사 위젯</title>
+<style>
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#eef0f2;
+    font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:20px 10px;
+  }
+  .card{
+    width:100%;
+    max-width:460px;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+  }
+  .outlet{
+    display:flex;align-items:center;gap:8px;
+    padding:12px 18px;
+  }
+  .badge{
+    background:#111;color:#fff;font-size:11px;font-weight:800;
+    padding:4px 8px;border-radius:4px;letter-spacing:.5px;
+  }
+  .outlet-name{font-size:12.5px;color:#888;}
+  .body{padding:6px 18px 4px;}
+  .title{
+    font-size:19px;font-weight:800;color:#161a2b;
+    line-height:1.5;margin:0 0 10px;
+  }
+  .meta{
+    font-size:12px;color:#999;
+    display:flex;gap:12px;margin-bottom:16px;
+  }
+  .summary{
+    font-size:14px;line-height:1.85;color:#333;
+    background:#f5f6f8;border-radius:8px;
+    padding:16px 16px;margin-bottom:6px;
+    white-space:pre-wrap;
+  }
+  .comments{padding:4px 18px 18px;}
+  .chead{
+    font-size:14px;font-weight:800;color:#111;
+    padding:16px 0 10px;
+    border-top:1px solid #ececec;
+  }
+  .crow{
+    display:flex;gap:10px;
+    padding:10px 0;
+    border-bottom:1px dashed #ececec;
+  }
+  .cavatar{
+    width:28px;height:28px;border-radius:50%;
+    background:#ffd35c;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;flex-shrink:0;
+  }
+  .cid{font-size:12.5px;font-weight:800;color:#333;margin-bottom:3px;}
+  .ctext{font-size:13px;line-height:1.55;color:#222;}
+</style>
+</head>
+<body>
+<div class="card" id="card"></div>
+
+<script>
+/* ============================================================
+   ▼ 여기 값만 채우면 됩니다 ▼
+   플랫폼이 매크로 치환을 지원한다면 아래 큰따옴표 안의
+   {{...}} 부분을 플랫폼 매크로로 바꿔서 쓰세요.
+   ============================================================ */
+const OUTLET_NAME    = "데일리뉴스";              // 언론사명
+const ARTICLE_TITLE  = "{{기사 제목}}";           // 기사 제목
+const ARTICLE_BODY   = "{{기사 내용 요약}}";       // 기사 내용 요약
+/* ============================================================ */
+
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function pick(arr){return arr[randInt(0,arr.length-1)];}
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=randInt(0,i);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function esc(s){const d=document.createElement('div');d.innerText=s==null?'':s;return d.innerHTML;}
+
+const newsGood=[
+  "좋은 기사 감사합니다",
+  "필요한 정보였어요 감사합니다",
+  "잘 봤습니다 응원합니다",
+  "객관적으로 잘 쓴 기사네요",
+  "덕분에 상황 이해됐습니다"
+];
+const newsBad=[
+  "기레기 클릭수 노린 기사네",
+  "제목만 자극적이고 내용이 없네",
+  "출처가 어딘데?",
+  "또 받아쓰기 기사네",
+  "그래서 결론이 뭔데",
+  "팩트체크나 하고 써라"
+];
+function generateNewsComments(n){
+  const half=Math.ceil(n/2);
+  const goods=shuffle(newsGood).slice(0,half);
+  const bads=shuffle(newsBad).slice(0,n-half);
+  const merged=shuffle([...goods,...bads]);
+  return merged.map((t,i)=>({id:`익명${i+1}`,text:t}));
+}
+
+const views = randInt(1200, 98000);
+const comments = generateNewsComments(8);
+
+document.getElementById('card').innerHTML = `
+  <div class="outlet">
+    <span class="badge">NEWS</span>
+    <span class="outlet-name">${esc(OUTLET_NAME)}</span>
+  </div>
+  <div class="body">
+    <h2 class="title">${esc(ARTICLE_TITLE)}</h2>
+    <div class="meta">
+      <span>입력 방금 전</span>
+      <span>조회수 ${views.toLocaleString('ko-KR')}회</span>
+    </div>
+    <div class="summary">${esc(ARTICLE_BODY)}</div>
+  </div>
+  <div class="comments">
+    <div class="chead">💬 댓글 ${comments.length}</div>
+    ${comments.map(c=>`
+      <div class="crow">
+        <div class="cavatar">🙂</div>
+        <div>
+          <div class="cid">${esc(c.id)}</div>
+          <div class="ctext">${esc(c.text)}</div>
+        </div>
+      </div>`).join('')}
+  </div>
+`;
+</script>
+</body>
+</html>

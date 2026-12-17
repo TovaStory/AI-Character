@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>게시물 위젯</title>
+<style>
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#eef0f2;
+    font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:20px 10px;
+  }
+  .card{
+    width:100%;
+    max-width:420px;
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+  }
+  .header{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 14px;
+  }
+  .avatar{
+    width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:13px;
+    flex-shrink:0;
+  }
+  .handle{font-weight:700;font-size:14.5px;color:#111;}
+  .more{margin-left:auto;color:#333;font-weight:700;letter-spacing:1px;}
+  .media{
+    width:100%;aspect-ratio:1/1;
+    background:linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;text-align:center;
+  }
+  .media-text{
+    color:#fff;font-size:16px;font-weight:700;line-height:1.6;
+    text-shadow:0 1px 6px rgba(0,0,0,.3);
+  }
+  .icons{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 14px 0;font-size:21px;color:#111;
+  }
+  .icons-left{display:flex;gap:14px;}
+  .icons-right{color:#e0245e;}
+  .likes{padding:8px 14px 0;font-weight:700;font-size:14px;color:#111;}
+  .caption{padding:6px 14px 0;font-size:14px;line-height:1.5;color:#111;white-space:pre-wrap;}
+  .caption b{margin-right:6px;}
+  .viewcomments{padding:6px 14px 0;font-size:13px;color:#8e8e8e;}
+  .comments{padding:6px 14px 4px;}
+  .cmt-row{font-size:13.5px;line-height:1.8;color:#222;}
+  .cmt-row b{margin-right:6px;}
+  .time{padding:6px 14px 14px;font-size:11px;color:#8e8e8e;letter-spacing:.3px;}
+</style>
+</head>
+<body>
+<div class="card" id="card"></div>
+
+<script>
+/* ============================================================
+   ▼ 여기 값만 채우면 됩니다 ▼
+   플랫폼이 매크로 치환을 지원한다면 아래 큰따옴표 안의
+   {{...}} 부분을 플랫폼 매크로로 바꿔서 쓰세요.
+   ============================================================ */
+const CHAR_NAME     = "si0n";                // 캐릭터 표시 이름
+const HANDLE         = "si0n";                // 계정 아이디
+const POST_CONTENT   = "{{게시물 내용}}";       // 게시물 본문(캡션)
+/* ============================================================ */
+
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function pick(arr){return arr[randInt(0,arr.length-1)];}
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=randInt(0,i);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function esc(s){const d=document.createElement('div');d.innerText=s==null?'':s;return d.innerHTML;}
+
+const uWords=["coffee","daily","moon","haru","yoon","bam","seoul","cloud","jelly","mint","rain","june","navy","peach","story","hoon","soo","zzz"];
+const uSuffix=["_lover","_daily",".jpg","_official","","_zz","","_love",""];
+function randomUsername(){
+  const w=pick(uWords), s=pick(uSuffix);
+  const n = Math.random()<0.7 ? randInt(1,999) : "";
+  return (w+s+n).toLowerCase();
+}
+
+function snsPool(name){
+  return {
+    호감:[
+      `${name}님 오늘도 미쳤다 진짜`,
+      `얼굴 미쳤네요 레전드`,
+      `매일 챙겨보는 중.. 응원해요`,
+      `귀여워ㅠㅠㅠ 최고`
+    ],
+    의심:[
+      `저거 편집한거 아님?`,
+      `말투가 좀 어색한데 원래 이랬나`,
+      `또 누구야 쫓아다니는 거? 스토커 붙었나봄`,
+      `이거 협찬 아니야?`
+    ],
+    비판:[
+      `관심병 또 도졌네 지가 불렀겠지`,
+      `굳이 저럴 필요가...`,
+      `예전이 더 나았음`,
+      `표정 개싸가지 없는데 얼굴은 진짜 레전드네`
+    ],
+    일반:[
+      `ㅋㅋㅋㅋㅋㅋㅋㅋ 개웃기네`,
+      `오늘 향수 뭐 쓰셨는지 알려주세요`,
+      `왤케 웃김ㅋㅋㅋ`
+    ]
+  };
+}
+function generateComments(name,n){
+  const pool=snsPool(name);
+  const guaranteed=[pick(pool.호감),pick(pool.의심),pick(pool.비판)];
+  const all=[...pool.호감,...pool.의심,...pool.비판,...pool.일반];
+  const rest=shuffle(all).slice(0,Math.max(0,n-guaranteed.length));
+  const texts=shuffle([...guaranteed,...rest]);
+  return texts.map(t=>({id:randomUsername(),text:t}));
+}
+
+const likes = randInt(300, 500000);
+const timeAgo = pick(["3분 전","12분 전","1시간 전","3시간 전","어제"]);
+const comments = generateComments(CHAR_NAME, randInt(4,6));
+
+document.getElementById('card').innerHTML = `
+  <div class="header">
+    <div class="avatar">${esc(CHAR_NAME.charAt(0).toUpperCase())}</div>
+    <div class="handle">${esc(HANDLE)}</div>
+    <div class="more">⋯</div>
+  </div>
+  <div class="media"><div class="media-text">${esc(POST_CONTENT)}</div></div>
+  <div class="icons">
+    <div class="icons-left"><span>♡</span><span>💬</span><span>📤</span></div>
+    <div class="icons-right">🔖</div>
+  </div>
+  <div class="likes">좋아요 ${likes.toLocaleString('ko-KR')}개</div>
+  <div class="caption"><b>${esc(HANDLE)}</b>${esc(POST_CONTENT)}</div>
+  <div class="viewcomments">댓글 ${comments.length}개 모두 보기</div>
+  <div class="comments">
+    ${comments.map(c=>`<div class="cmt-row"><b>${esc(c.id)}</b>${esc(c.text)}</div>`).join('')}
+  </div>
+  <div class="time">${esc(timeAgo)}</div>
+`;
+</script>
+</body>
+</html>

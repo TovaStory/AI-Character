@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스토리 위젯</title>
+<style>
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#eef0f2;
+    font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:20px 10px;
+  }
+  .story{
+    width:260px;
+    aspect-ratio:9/16;
+    border-radius:26px;
+    overflow:hidden;
+    position:relative;
+    color:#fff;
+    box-shadow:0 10px 28px rgba(0,0,0,.25);
+    display:flex;
+    flex-direction:column;
+  }
+  .bg{position:absolute;inset:0;z-index:0;}
+  .scrim{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 65%, rgba(0,0,0,.5) 100%);
+  }
+  .progress{
+    z-index:2;position:relative;
+    padding:10px 10px 0;
+  }
+  .progress .bar{
+    height:3px;border-radius:3px;background:#fff;width:100%;
+  }
+  .header{
+    z-index:2;position:relative;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 12px;
+  }
+  .userwrap{display:flex;align-items:center;gap:8px;}
+  .avatar{
+    width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:11px;flex-shrink:0;
+  }
+  .handle{font-size:13px;font-weight:700;}
+  .time{font-size:11.5px;color:#f4c04a;margin-left:4px;}
+  .close{font-size:17px;color:#fff;opacity:.9;}
+  .main{
+    flex:1;z-index:2;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;text-align:center;
+  }
+  .scene-icon{font-size:44px;display:block;margin-bottom:12px;}
+  .caption{
+    font-size:13.5px;line-height:1.6;color:#fff;
+    background:rgba(0,0,0,.32);
+    padding:11px 13px;border-radius:14px;
+    backdrop-filter:blur(2px);
+  }
+  .footer{
+    z-index:2;position:relative;
+    padding:12px 14px 16px;
+    font-size:12px;color:#eee;opacity:.85;
+  }
+</style>
+</head>
+<body>
+<div class="story" id="story"></div>
+
+<script>
+/* ============================================================
+   ▼ 여기 값만 채우면 됩니다 ▼
+   플랫폼이 매크로 치환을 지원한다면 아래 큰따옴표 안의
+   {{...}} 부분을 플랫폼 매크로로 바꿔서 쓰세요.
+   ============================================================ */
+const HANDLE      = "si0n";                 // 계정 아이디
+const SCENE_DESC  = "{{스토리 묘사}}";        // 사진 속 상황/감정 묘사
+const SCENE_ICON  = "📷";                     // 장면을 나타낼 이모지 (예: ☕ 🌃 🚗 🏠)
+/* ============================================================ */
+
+function esc(s){const d=document.createElement('div');d.innerText=s==null?'':s;return d.innerHTML;}
+
+const gradients=[
+  "linear-gradient(160deg,#1f2b4d,#0f1830)",
+  "linear-gradient(160deg,#3b2b6b,#1c1240)",
+  "linear-gradient(160deg,#4a2c40,#231320)",
+  "linear-gradient(160deg,#1c3a52,#0b1a28)"
+];
+const bg = gradients[Math.floor(Math.random()*gradients.length)];
+
+document.getElementById('story').innerHTML = `
+  <div class="bg" style="background:${bg}"></div>
+  <div class="scrim"></div>
+  <div class="progress"><div class="bar"></div></div>
+  <div class="header">
+    <div class="userwrap">
+      <div class="avatar">${esc(HANDLE.charAt(0).toUpperCase())}</div>
+      <span class="handle">${esc(HANDLE)}</span>
+      <span class="time">방금 전</span>
+    </div>
+    <div class="close">✕</div>
+  </div>
+  <div class="main">
+    <div>
+      <span class="scene-icon">${esc(SCENE_ICON)}</span>
+      <div class="caption">${esc(SCENE_DESC)}</div>
+    </div>
+  </div>
+  <div class="footer">메시지 보내기...</div>
+`;
+</script>
+</body>
+</html>
