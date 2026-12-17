@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>카림 알하산 - 채팅 캡처</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                 "Malgun Gothic", "Noto Sans KR", sans-serif;
+    color: #222;
+  }
+  .phone {
+    width: 420px;
+    height: 790px;
+    max-width: 100%;
+    background: #bacee0;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(0,0,0,.18);
+    display: flex;
+    flex-direction: column;
+  }
+  .status {
+    height: 31px;
+    flex: 0 0 31px;
+    background: #f8f8f8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1px;
+  }
+  .status-icons { display:flex; gap:6px; align-items:center; font-size:11px; }
+  .header {
+    height: 58px;
+    flex: 0 0 58px;
+    background: #f8f8f8;
+    display: flex;
+    align-items: center;
+    padding: 0 17px;
+    border-bottom: 1px solid #e8e8e8;
+    gap: 14px;
+  }
+  .back { font-size: 25px; line-height: 1; color: #333; margin-top: -3px; }
+  .header-name { font-size: 17px; font-weight: 700; flex: 1; }
+  .header-actions { display:flex; gap:18px; color:#333; font-size:20px; align-items:center; }
+  .chat {
+    flex: 1;
+    padding: 23px 15px 24px;
+    background-color: #bacee0;
+    background-image: radial-gradient(rgba(255,255,255,.12) .7px, transparent .7px);
+    background-size: 5px 5px;
+    overflow: hidden;
+  }
+  .message-row { display:flex; align-items:flex-start; gap:9px; margin-bottom:17px; }
+  .avatar {
+    width: 42px; height: 42px; flex: 0 0 42px;
+    border-radius: 15px; object-fit: cover;
+    background: #ddd;
+  }
+  .message-content { display:flex; flex-direction:column; align-items:flex-start; max-width: 300px; }
+  .sender { font-size:12px; color:#38434d; margin: 1px 0 6px 1px; font-weight:600; }
+  .bubble-line { display:flex; align-items:flex-end; gap:5px; }
+  .bubble {
+    background: #fff;
+    padding: 11px 13px;
+    border-radius: 3px 14px 14px 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: -.2px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+    word-break: keep-all;
+  }
+  .time { font-size:10px; color:#52616d; white-space:nowrap; padding-bottom:2px; }
+  .composer {
+    height: 63px;
+    flex: 0 0 63px;
+    background: #f7f7f7;
+    display:flex;
+    align-items:center;
+    padding: 0 13px;
+    gap: 11px;
+    border-top: 1px solid rgba(0,0,0,.06);
+  }
+  .input {
+    height:39px; flex:1; border-radius:20px; background:#fff;
+    border:1px solid #e3e3e3; display:flex; align-items:center;
+    padding:0 14px; color:#aaa; font-size:13px;
+  }
+  .smile { font-size:22px; color:#777; }
+  .capture-button {
+    border: 0;
+    border-radius: 999px;
+    background: #222;
+    color: #fff;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(0,0,0,.16);
+  }
+  .capture-button:hover { background:#444; }
+  .capture-button:disabled { opacity:.55; cursor:wait; }
+  .hint { margin: -8px 0 0; color:#777; font-size:12px; text-align:center; }
+  @media (max-width: 460px) {
+    body { padding:0 0 18px; gap:14px; }
+    .phone { width:100vw; height:790px; max-width:none; border-radius:0; box-shadow:none; }
+  }
+</style>
+</head>
+<body>
+  <main class="phone" id="capture-area">
+    <div class="status">
+      <span>10:19</span>
+      <span class="status-icons"><span>●●●</span><span>◖</span><span>▰</span></span>
+    </div>
+    <header class="header">
+      <span class="back">‹</span>
+      <div class="header-name">카림 알하산</div>
+      <div class="header-actions"><span>⌕</span><span>☰</span></div>
+    </header>
+    <section class="chat">
+      <div class="message-row">
+        <img class="avatar" src="https://cdn.midjourney.com/66a23380-5b1a-46a6-b4c5-6294bece515f/0_0.png" alt="카림 프로필 사진">
+        <div class="message-content">
+          <div class="sender">카림 알하산</div>
+          <div class="bubble-line">
+            <div class="bubble">신입, 오늘 일정 있어?</div>
+            <span class="time">오전 10:17</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="message-row">
+        <img class="avatar" src="https://cdn.midjourney.com/66a23380-5b1a-46a6-b4c5-6294bece515f/0_0.png" alt="">
+        <div class="message-content">
+          <div class="bubble-line">
+            <div class="bubble">없으면 나와.</div>
+            <span class="time">오전 10:18</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="message-row">
+        <img class="avatar" src="https://cdn.midjourney.com/66a23380-5b1a-46a6-b4c5-6294bece515f/0_0.png" alt="">
+        <div class="message-content">
+          <div class="bubble-line">
+            <div class="bubble">좋은 소식이 있어. 오늘은 총도, 작전도, 지휘관의 잔소리도 없어.</div>
+            <span class="time">오전 10:18</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="message-row">
+        <img class="avatar" src="https://cdn.midjourney.com/66a23380-5b1a-46a6-b4c5-6294bece515f/0_0.png" alt="">
+        <div class="message-content">
+          <div class="bubble-line">
+            <div class="bubble">대신 내가 하루 정도 네 시간을 빌리고 싶은데.</div>
+            <span class="time">오전 10:19</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="composer">
+      <div class="input">메시지를 입력하세요.</div>
+      <div class="smile">☺</div>
+    </footer>
+  </main>
+
+  <button class="capture-button" id="capture-btn" type="button">투명 배경 PNG로 캡처</button>
+  <p class="hint">채팅창만 잘라내어 투명한 바깥 배경으로 저장합니다.</p>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    const button = document.getElementById('capture-btn');
+    button.addEventListener('click', async () => {
+      if (!window.html2canvas) {
+        alert('캡처 기능을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+        return;
+      }
+      button.disabled = true;
+      button.textContent = '캡처 중...';
+      try {
+        const target = document.getElementById('capture-area');
+        await document.fonts.ready;
+        const canvas = await html2canvas(target, {
+          backgroundColor: null,
+          scale: 2,
+          useCORS: true,
+          allowTaint: false,
+          logging: false
+        });
+        const link = document.createElement('a');
+        link.download = '카림_알하산_채팅.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (error) {
+        alert('이미지 저장에 실패했어요. 프로필 이미지가 로드된 뒤 다시 시도해 주세요.');
+        console.error(error);
+      } finally {
+        button.disabled = false;
+        button.textContent = '투명 배경 PNG로 캡처';
+      }
+    });
+  </script>
+</body>
+</html>

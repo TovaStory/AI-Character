@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HADES | 정신 상태 정기 평가표</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:28px 14px;background:#171a1d;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#20262a}
+.sheet{width:min(820px,100%);margin:auto;background:#f1f0eb;border:1px solid #a9aaa5;box-shadow:0 18px 55px #0008;padding:40px 46px;position:relative}
+.top{display:flex;justify-content:space-between;border-bottom:3px solid #28343a;padding-bottom:12px;font-size:10px;letter-spacing:2px;font-weight:800;color:#526066}
+.stamp{border:1px solid #9a4843;color:#9a4843;padding:5px 8px}
+h1{font-size:27px;margin:25px 0 5px;letter-spacing:-1px}.sub{font-size:10px;letter-spacing:2px;color:#7a8588;margin-bottom:20px}
+.intro{background:#e5e5df;border-left:3px solid #59696e;padding:12px 15px;font-size:11px;line-height:1.8;color:#4c565b}
+.disclaimer{margin-top:8px;padding:9px 12px;border:1px solid #c8b7a8;background:#ebe5de;color:#76594b;font-size:9px;line-height:1.7}
+.meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0}.meta div{border-bottom:1px solid #9da3a2;padding:7px 2px;font-size:10px;color:#657075}.meta b{display:block;color:#273238;margin-top:7px;font-size:11px}
+.scale{display:flex;justify-content:space-between;gap:5px;background:#e5e5df;padding:10px;font-size:9px;color:#4f5a5e}.scale strong{color:#29343a}
+.sec{font-size:11px;font-weight:800;letter-spacing:1.2px;border-bottom:1px solid #7d888a;padding:8px 0;margin:20px 0 3px}
+.q{padding:12px 2px;border-bottom:1px solid #d0d1cb}.qhead{display:flex;gap:9px}.num{font-size:10px;font-weight:800;color:#8b3836;min-width:20px}.question{font-size:11px;line-height:1.65;font-weight:600}
+.choices{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:9px 0 0 29px}.choice{display:flex;align-items:center;gap:4px;font-size:9px;color:#5c6669;white-space:nowrap}input{accent-color:#52676d;margin:0}
+.note{margin-top:18px;border:1px solid #c5c8c2;padding:12px 14px}.nt{font-size:10px;font-weight:800;letter-spacing:1px;color:#566267;margin-bottom:8px}.note p{font-size:9px;line-height:1.7;color:#687276;margin:0}
+.footer{display:flex;justify-content:space-between;border-top:1px solid #9ba3a1;margin-top:25px;padding-top:11px;font-size:8px;letter-spacing:1px;color:#7a8384}
+.actions{width:min(820px,100%);margin:12px auto;display:flex;justify-content:flex-end;gap:8px}button{border:1px solid #647176;background:#29363b;color:#f1f0eb;padding:10px 15px;font-size:11px;cursor:pointer}button.alt{background:transparent;color:#d7dddc}
+@media(max-width:600px){body{padding:10px 5px}.sheet{padding:25px 18px}h1{font-size:22px}.meta{grid-template-columns:1fr 1fr}.choices{margin-left:0;gap:3px}.choice{font-size:8px}}
+@media print{body{background:white;padding:0}.sheet{width:100%;box-shadow:none;border:0}.actions{display:none}}
+</style></head><body>
+<main class="sheet">
+<div class="top"><span>HADES · MEDICAL &amp; PSYCHOLOGICAL DIVISION</span><span class="stamp">RESTRICTED</span></div>
+<h1>정신 상태 정기 평가표</h1><div class="sub">MENTAL CONDITION ASSESSMENT · FORM H-07</div>
+<div class="intro">본 문항지는 작전 및 반복적인 사망 경험으로 인한 정신적 피로와 심리적 변화를 확인하기 위한 내부 평가 자료다. 최근 7일을 기준으로 각 문항에 가장 가까운 항목 하나를 선택할 것. 응답은 의무기록과 함께 제한적으로 보관된다.</div>
+<div class="disclaimer">※ 본 문서는 창작물 속 가상의 기관인 HADES의 세계관을 위해 제작된 설정 자료입니다. 실제 의료기관의 심리검사 또는 정신건강 진단을 목적으로 하지 않으며, 문항과 평가 결과는 현실의 임상적 판단이나 전문적인 진단을 대신할 수 없습니다.</div>
+<div class="meta"><div>대원명<b>________________________________</b></div><div>평가일<b>________년 ____월 ____일</b></div><div>담당 평가관<b>________________________________</b></div></div>
+<div class="scale"><strong>응답 기준</strong><span>0 전혀 없음</span><span>1 드물게</span><span>2 가끔</span><span>3 자주</span><span>4 거의 항상</span></div>
+
+<div class="sec">Ⅰ. 정서 및 긴장 반응</div>
+<div class="q"><div class="qhead"><span class="num">01</span><span class="question">뚜렷한 위험이 없는 상황에서도 경계심을 늦추기 어렵다.</span></div><div class="choices"><label class="choice"><input type="radio" name="q1">0 전혀 없음</label><label class="choice"><input type="radio" name="q1">1 드물게</label><label class="choice"><input type="radio" name="q1">2 가끔</label><label class="choice"><input type="radio" name="q1">3 자주</label><label class="choice"><input type="radio" name="q1">4 거의 항상</label></div></div>
+<div class="q"><div class="qhead"><span class="num">02</span><span class="question">작전이나 사망 당시의 장면, 소리 또는 통증이 원치 않을 때 떠오른다.</span></div><div class="choices"><label class="choice"><input type="radio" name="q2">0 전혀 없음</label><label class="choice"><input type="radio" name="q2">1 드물게</label><label class="choice"><input type="radio" name="q2">2 가끔</label><label class="choice"><input type="radio" name="q2">3 자주</label><label class="choice"><input type="radio" name="q2">4 거의 항상</label></div></div>
+<div class="q"><div class="qhead"><span class="num">03</span><span class="question">사소한 자극에도 예민해지거나 감정을 조절하기 어려운 순간이 있다.</span></div><div class="choices"><label class="choice"><input type="radio" name="q3">0 전혀 없음</label><label class="choice"><input type="radio" name="q3">1 드물게</label><label class="choice"><input type="radio" name="q3">2 가끔</label><label class="choice"><input type="radio" name="q3">3 자주</label><label class="choice"><input type="radio" name="q3">4 거의 항상</label></div></div>
+
+<div class="sec">Ⅱ. 수면 및 일상 기능</div>
+<div class="q"><div class="qhead"><span class="num">04</span><span class="question">잠들기 어렵거나, 잠든 뒤에도 충분히 쉬었다는 느낌을 받지 못한다.</span></div><div class="choices"><label class="choice"><input type="radio" name="q4">0 전혀 없음</label><label class="choice"><input type="radio" name="q4">1 드물게</label><label class="choice"><input type="radio" name="q4">2 가끔</label><label class="choice"><input type="radio" name="q4">3 자주</label><label class="choice"><input type="radio" name="q4">4 거의 항상</label></div></div>
+<div class="q"><div class="qhead"><span class="num">05</span><span class="question">식사, 휴식, 개인 위생 등 기본적인 일상을 챙기는 일이 버겁게 느껴진다.</span></div><div class="choices"><label class="choice"><input type="radio" name="q5">0 전혀 없음</label><label class="choice"><input type="radio" name="q5">1 드물게</label><label class="choice"><input type="radio" name="q5">2 가끔</label><label class="choice"><input type="radio" name="q5">3 자주</label><label class="choice"><input type="radio" name="q5">4 거의 항상</label></div></div>
+
+<div class="sec">Ⅲ. 기억 및 자아 인식</div>
+<div class="q"><div class="qhead"><span class="num">06</span><span class="question">내가 겪은 죽음이나 부상에 대해 현실감이 없거나, 마치 남의 일처럼 느껴진다.</span></div><div class="choices"><label class="choice"><input type="radio" name="q6">0 전혀 없음</label><label class="choice"><input type="radio" name="q6">1 드물게</label><label class="choice"><input type="radio" name="q6">2 가끔</label><label class="choice"><input type="radio" name="q6">3 자주</label><label class="choice"><input type="radio" name="q6">4 거의 항상</label></div></div>
+<div class="q"><div class="qhead"><span class="num">07</span><span class="question">이전의 나와 지금의 내가 같은 사람인지 혼란스럽거나 낯설게 느껴진다.</span></div><div class="choices"><label class="choice"><input type="radio" name="q7">0 전혀 없음</label><label class="choice"><input type="radio" name="q7">1 드물게</label><label class="choice"><input type="radio" name="q7">2 가끔</label><label class="choice"><input type="radio" name="q7">3 자주</label><label class="choice"><input type="radio" name="q7">4 거의 항상</label></div></div>
+<div class="q"><div class="qhead"><span class="num">08</span><span class="question">동료의 죽음이나 부상을 떠올릴 때 죄책감, 무력감이 느껴진다.</span></div><div class="choices"><label class="choice"><input type="radio" name="q8">0 전혀 없음</label><label class="choice"><input type="radio" name="q8">1 드물게</label><label class="choice"><input type="radio" name="q8">2 가끔</label><label class="choice"><input type="radio" name="q8">3 자주</label><label class="choice"><input type="radio" name="q8">4 거의 항상</label></div></div>
+
+<div class="sec">Ⅳ. 본인 의견 및 평가관 기록</div>
+<div class="note"><div class="nt">추가로 보고할 사항</div><p>최근 반복되는 악몽, 기억의 공백, 감정 변화, 대인관계의 어려움 또는 스스로 위험하다고 느낀 순간이 있다면 별도 면담에서 보고할 것.</p><p style="margin-top:9px">평가관 소견: ______________________________________________________________</p><p style="margin-top:12px">후속 조치: □ 추가 면담　 □ 휴식 권고　 □ 작전 적합성 재평가　 □ 지속 관찰</p></div>
+<div class="footer"><span>HUMAN ANOMALOUS DEFENSE &amp; ELIMINATION SQUAD</span><span>FORM H-07 · PAGE 01 / 01</span></div>
+</main>
+<div class="actions">
+<button class="alt" onclick="document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false)">응답 초기화</button>
+<button onclick="saveAsImage()">이미지로 저장</button>
+</div>
+<script>
+async function saveAsImage(){
+  const area=document.querySelector('.sheet');
+  const button=document.querySelector('.actions button:last-child');
+  const original=button.textContent;
+  button.disabled=true; button.textContent='이미지 만드는 중...';
+  try{
+    if(!window.html2canvas){
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        script.onload=resolve; script.onerror=reject;
+        document.head.appendChild(script);
+      });
+    }
+    const canvas=await html2canvas(area,{scale:2,backgroundColor:'#f1f0eb',useCORS:true});
+    const link=document.createElement('a');
+    link.download='HADES_정신상태_정기평가표.png';
+    link.href=canvas.toDataURL('image/png');
+    link.click();
+  }catch(error){
+    alert('이미지 저장에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+  }finally{
+    button.disabled=false; button.textContent=original;
+  }
+}
+</script>
+</body></html>

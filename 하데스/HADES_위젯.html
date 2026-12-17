@@ -1,0 +1,154 @@
+<!-- zello-cast: {"items":[{"name":"날짜시간","kind":"text"},{"name":"요일","kind":"text"},{"name":"날씨","kind":"text"},{"name":"위치","kind":"text"},{"name":"작전상태","kind":"text"},{"name":"권태준 상태","kind":"text"},{"name":"권태준 위치","kind":"text"},{"name":"권태준 정신붕괴도","kind":"num"},{"name":"권태준 금일사망","kind":"text"},{"name":"권태준 속마음","kind":"text"},{"name":"에이든 워커 상태","kind":"text"},{"name":"에이든 워커 위치","kind":"text"},{"name":"에이든 워커 정신붕괴도","kind":"num"},{"name":"에이든 워커 금일사망","kind":"text"},{"name":"에이든 워커 속마음","kind":"text"},{"name":"이반 볼코프 상태","kind":"text"},{"name":"이반 볼코프 위치","kind":"text"},{"name":"이반 볼코프 정신붕괴도","kind":"num"},{"name":"이반 볼코프 금일사망","kind":"text"},{"name":"이반 볼코프 속마음","kind":"text"},{"name":"카림 알하산 상태","kind":"text"},{"name":"카림 알하산 위치","kind":"text"},{"name":"카림 알하산 정신붕괴도","kind":"num"},{"name":"카림 알하산 금일사망","kind":"text"},{"name":"카림 알하산 속마음","kind":"text"},{"name":"모건 리드 상태","kind":"text"},{"name":"모건 리드 위치","kind":"text"},{"name":"모건 리드 정신붕괴도","kind":"num"},{"name":"모건 리드 금일사망","kind":"text"},{"name":"모건 리드 속마음","kind":"text"},{"name":"렌 웨이 상태","kind":"text"},{"name":"렌 웨이 위치","kind":"text"},{"name":"렌 웨이 정신붕괴도","kind":"num"},{"name":"렌 웨이 금일사망","kind":"text"},{"name":"렌 웨이 속마음","kind":"text"},{"name":"{{user}} 상태","kind":"text"},{"name":"{{user}} 위치","kind":"text"},{"name":"{{user}} 정신붕괴도","kind":"num"},{"name":"{{user}} 금일사망","kind":"text"},{"name":"{{user}} 속마음","kind":"text"},{"name":"CASE번호","kind":"text"},{"name":"CASE명","kind":"text"},{"name":"작전진행도","kind":"num"},{"name":"작전목표1","kind":"text"},{"name":"작전목표2","kind":"text"},{"name":"작전목표3","kind":"text"},{"name":"작전목표4","kind":"text"},{"name":"투입인원","kind":"text"},{"name":"작전지휘관","kind":"text"},{"name":"작전위험도","kind":"text"},{"name":"작전상황","kind":"text"},{"name":"통신상태","kind":"text"},{"name":"위험경보","kind":"text"},{"name":"이상현상감지","kind":"text"},{"name":"시스템메시지","kind":"text"}]} -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&family=Noto+Serif+KR:wght@400;500;700&display=swap');
+#hd,#hd *{box-sizing:border-box}
+#hd{--ink:#24271f;--olive:#343d2b;--khaki:#7b8067;--paper:#e7e4d8;--line:#aaa995;--red:#8d302b;background:#30382b;color:var(--ink);padding:9px;border:1px solid #68705a;font:12px 'Courier Prime','Noto Serif KR',serif;box-shadow:0 4px 16px #0003}
+#hd .sheet{background:var(--paper);border:1px solid #b9b6a6;padding:12px;position:relative;box-shadow:inset 0 0 28px #6f70501a}
+#hd .sheet:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#777 4px)}
+#hd .head{display:flex;justify-content:space-between;align-items:start;border-bottom:2px solid var(--ink);padding-bottom:8px;position:relative;z-index:1}
+#hd .agency{font-weight:bold;letter-spacing:1px;font-size:11px}
+#hd .agency small{display:block;font-weight:400;font-size:8px;letter-spacing:.5px;margin-top:3px}
+#hd .stamp{border:2px solid var(--red);color:var(--red);font-weight:bold;padding:3px 6px;transform:rotate(-4deg);font-size:10px}
+#hd .docmeta{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:9px;position:relative;z-index:1}
+#hd .docmeta b{font-weight:700}
+#hd .screen{margin:10px 0;background:#1b241b;color:#b8c29b;border:5px solid #505744;outline:1px solid #858a70;padding:10px;min-height:175px;box-shadow:inset 0 0 18px #0008;position:relative;z-index:1;font:11px 'Courier Prime','Noto Serif KR',serif}
+#hd .screenbar{display:flex;justify-content:space-between;border-bottom:1px dashed #68745b;padding-bottom:6px;margin-bottom:8px;color:#8f9c78;font-size:9px}
+#hd .screenbody{white-space:normal;overflow-wrap:anywhere}
+#hd .home{text-align:center;padding:18px 4px}
+#hd .home .logo{font:26px 'Special Elite',serif;letter-spacing:4px;color:#d0d5b4}
+#hd .home .sub{font-size:8px;letter-spacing:1px;color:#849174;margin-top:4px}
+#hd .home .prompt{margin-top:18px;color:#d0c99b;font:12px 'Noto Serif KR',serif}
+#hd .cursor{animation:hdblink 1s steps(2,start) infinite}
+@keyframes hdblink{to{visibility:hidden}}
+#hd .index-title{font:16px 'Special Elite',serif;letter-spacing:2px;text-align:center;margin:7px 0 2px}
+#hd .index-sub{text-align:center;font-size:8px;color:#777;margin-bottom:8px}
+#hd .keys{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;position:relative;z-index:1}
+#hd .key{border:1px solid #737866;background:linear-gradient(#59624b,#343d2b);color:#ecebdc;padding:7px 1px 5px;min-width:0;cursor:pointer;box-shadow:0 2px 0 #1c2119;text-align:center;font:11px 'Courier Prime',serif}
+#hd .key b{display:block;font-size:17px;line-height:1}
+#hd .key span{display:block;font-size:6px;margin-top:4px;color:#d0d2b6;white-space:nowrap;overflow:hidden}
+#hd .key.active{background:linear-gradient(#8b8d6e,#555d45);outline:1px solid #a6a783}
+#hd .key:active{transform:translateY(1px);box-shadow:0 1px 0 #1c2119}
+#hd .keycap{font-size:8px;letter-spacing:1px;margin:8px 0 5px;color:#5d6251;display:flex;justify-content:space-between;position:relative;z-index:1}
+#hd .foot{border-top:1px solid #999887;margin-top:9px;padding-top:6px;display:flex;justify-content:space-between;gap:5px;font-size:8px;color:#696b5e;position:relative;z-index:1}
+#hd .title{font:19px 'Special Elite','Noto Serif KR',serif;letter-spacing:1px;margin:4px 0;color:#e0e4c9}
+#hd .subtitle{font:9px 'Courier Prime','Noto Serif KR',serif;color:#9eaa83;margin-bottom:9px}
+#hd .tag{display:inline-block;border:1px solid #a4ad88;color:#c7d0a8;padding:2px 5px;font-size:8px;margin-bottom:6px}
+#hd .tag.red{border-color:#b46d62;color:#e29b8b}
+#hd .grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#657057;border:1px solid #657057;margin:7px 0}
+#hd .cell{background:#222d22;padding:6px;min-width:0}
+#hd .lbl{font-size:8px;color:#91a07c;letter-spacing:.5px;margin-bottom:3px}
+#hd .val{font:11px 'Noto Serif KR',serif;color:#e1e2d0;white-space:pre-wrap;overflow-wrap:anywhere}
+#hd .barhead{display:flex;justify-content:space-between;margin:8px 0 3px;color:#aeb994;font-size:9px}
+#hd .bar{height:7px;background:#3b4936;border:1px solid #718064}
+#hd .fill{height:100%;background:#a9b887}
+#hd .fill.high{background:#b34d43}
+#hd .sect{border-bottom:1px solid #647057;color:#aebc91;font-size:9px;letter-spacing:1px;padding:7px 0 3px;margin-top:5px}
+#hd .line{padding:5px 0;border-bottom:1px dotted #4d5b47}
+#hd .line b{display:block;color:#8f9f7b;font-size:8px;font-weight:400;margin-bottom:2px}
+#hd .line span{display:block;color:#e0e3d2;font:10px/1.5 'Noto Serif KR',serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#hd .mini{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#hd .mini div{background:#222d22;border:1px solid #526149;padding:6px;color:#e0e3d2;font:10px 'Noto Serif KR',serif}
+#hd .mini small{display:block;color:#91a07c;font:8px 'Courier Prime',serif;margin-top:3px}
+#hd .note{color:#899675;font-size:8px;margin-top:8px}
+#hd .backrow{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #68745b;margin-top:8px;padding-top:6px;color:#8f9e7a;font-size:8px}
+
+#hd .psy-list{display:grid;gap:5px;margin-top:7px}
+#hd .psy-item{background:#222d22;border:1px solid #526149;padding:7px 8px}
+#hd .psy-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+#hd .psy-name{font:700 12px 'Noto Serif KR',serif;color:#f0efdf;letter-spacing:.2px}
+#hd .psy-role{font:8px 'Noto Serif KR',serif;color:#aab594;margin-left:4px}
+#hd .psy-percent{font:10px 'Courier Prime',serif;color:#d0d7b8;white-space:nowrap}
+#hd .psy-thought{font:10px/1.45 'Noto Serif KR',serif;color:#d9ddca;overflow-wrap:anywhere}
+#hd .psy-thought:before{content:'“';color:#9eaa83}
+#hd .psy-thought:after{content:'”';color:#9eaa83}
+#hd .psy-foot{font:8px 'Noto Serif KR',serif;color:#899675;margin-top:3px}
+#hd .back{background:#4b5740;border:1px solid #879274;color:#f0efdf;padding:4px 7px;font:9px 'Courier Prime','Noto Serif KR',serif;cursor:pointer}
+@media(max-width:360px){#hd{padding:5px}#hd .sheet{padding:8px}#hd .keys{gap:2px}#hd .key span{font-size:5px}#hd .docmeta{grid-template-columns:1fr 1fr}}
+</style>
+<div id="hd">
+ <div class="sheet">
+  <div class="head"><div class="agency">H.A.D.E.S. / INTELLIGENCE DIVISION<small>HUMAN ANOMALOUS DEFENSE &amp; ELIMINATION SQUAD</small></div><div class="stamp">TOP SECRET</div></div>
+  <div class="docmeta">
+   <div>DOCUMENT NO. : <b>HD-ARCHIVE-001</b></div><div>ACCESS : <b>AUTHORIZED</b></div>
+   <div>DATE  : <b data-zello="날짜시간">미기록</b></div><div>DAY : <b data-zello="요일">-</b></div>
+   <div>WEATHER : <b data-zello="날씨">-</b></div><div>LOCATION : <b data-zello="위치">-</b></div>
+  </div>
+  <div class="screen">
+   <div class="screenbar"><span id="hd-code">SYSTEM</span><span id="hd-state">STANDBY</span></div>
+   <div class="screenbody" id="hd-view">
+    <div class="home"><div class="logo">H.A.D.E.S.</div><div class="sub">SECURE PERSONNEL &amp; OPERATION ARCHIVE</div><div class="prompt">기밀 기록 열람 대기 중<span class="cursor"> _</span></div><div class="note">접근 번호를 입력하십시오.</div></div>
+   </div>
+  </div>
+  
+  <div class="keycap"><span>ACCESS KEY 01—00</span><span>INPUT<b id="hd-input">--</b></span></div>
+  <div class="keys">
+   <button class="key" data-k="1"><b>1</b><span>TAEJUN</span></button><button class="key" data-k="2"><b>2</b><span>AIDEN</span></button>
+   <button class="key" data-k="3"><b>3</b><span>IVAN</span></button><button class="key" data-k="4"><b>4</b><span>KARIM</span></button>
+   <button class="key" data-k="5"><b>5</b><span>MORGAN</span></button><button class="key" data-k="6"><b>6</b><span>REN</span></button>
+   <button class="key" data-k="7"><b>7</b><span>{{user}}</span></button><button class="key" data-k="8"><b>8</b><span>MISSION</span></button>
+   <button class="key" data-k="9"><b>9</b><span>PSYCH EVAL</span></button><button class="key" data-k="0"><b>0</b><span>COMMAND</span></button>
+  </div>
+  <div class="foot"><span>UNAUTHORIZED ACCESS PROHIBITED</span><span>H.D.</span></div>
+ </div>
+</div>
+<script>
+(function(){
+var r=document.getElementById('hd');if(!r||r.dataset.init)return;r.dataset.init='1';
+var view=r.querySelector('#hd-view'),code=r.querySelector('#hd-code'),state=r.querySelector('#hd-state'),input=r.querySelector('#hd-input'),data={},page='home';
+var P=[
+['1','권태준','부대장 · 중령 · 대한민국 · 39세','재생','권태준'],
+['2','에이든 워커','돌격병 · 상사 · 미국 · 32세','회귀','에이든 워커'],
+['3','이반 볼코프','중화기 담당 · 원사 · 러시아 · 44세','부활','이반 볼코프'],
+['4','카림 알하산','저격수 · 상사 · 이집트 · 35세','불멸','카림 알하산'],
+['5','모건 리드','의무관 · 소령 · 영국 · 38세','봉합','모건 리드'],
+['6','렌 웨이','정보전 담당 · 대위 · 중국 · 27세','계승','렌 웨이'],
+['7','{{user}}','신입 대원','미확인','{{user}}']
+];
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function v(k,d){return data[k]!=null&&String(data[k]).trim()!==''?String(data[k]):d}
+function n(k){var x=data[k];if(x==null||String(x).trim()==='')return null;x=parseFloat(String(x).replace(/[^0-9.-]/g,''));return isFinite(x)?Math.max(0,Math.min(100,x)):null}
+function line(a,k,d){return '<div class="line"><b>'+a+'</b><span>'+esc(v(k,d||'기록 없음'))+'</span></div>'}
+function show(k,t,s,h){page=k;code.textContent=t;state.textContent=s;input.textContent=k==='home'?'--':k;r.querySelectorAll('.key').forEach(function(b){b.classList.toggle('active',b.dataset.k===k)});view.innerHTML=h}
+function home(){show('home','SYSTEM','STANDBY','<div class="home"><div class="logo">H.A.D.E.S.</div><div class="sub">SECURE PERSONNEL &amp; OPERATION ARCHIVE</div><div class="prompt">기밀 기록 열람 대기 중<span class="cursor"> _</span></div><div class="note">접근 번호를 입력하십시오.</div></div>')}
+function person(p){
+var x=p[5],m=n(x+' 정신붕괴도'),d=v(x+' 금일사망','미확인');
+var h='<div class="tag">PERSONNEL FILE HD - P00'+p[0]+'</div><div class="title">'+esc(p[1])+'</div><div class="subtitle">'+p[2]+' / '+esc(p[3])+'</div>'+
+'<div class="sect">CURRENT PERSONNEL STATUS</div>'+
+'<div class="grid"><div class="cell"><div class="lbl">STATUS / 상태</div><div class="val">'+esc(v(x+' 상태','기록 대기'))+'</div></div><div class="cell"><div class="lbl">LOCATION / 위치</div><div class="val">'+esc(v(x+' 위치','기록 대기'))+'</div></div><div class="cell"><div class="lbl">MENTAL COLLAPSE / 정신붕괴도</div><div class="val">'+(m===null?'미확인':m+'%')+'</div></div><div class="cell"><div class="lbl">DEATH COUNT / TODAY / 금일 사망 횟수</div><div class="val">'+esc(d)+(d==='미확인'?'':'회')+'</div></div></div>'+
+
+'<div class="backrow"><span>PERSONNEL ARCHIVE '+p[0]+'</span><button class="back" data-home>RETURN TO INDEX</button></div>';
+show(p[0],'PERSONNEL / '+p[0],'FILE OPEN',h)}
+function mission(){
+var m=n('작전진행도'),goals=['작전목표1','작전목표2','작전목표3','작전목표4'].map(function(k,i){return v(k,'')?line('OBJECTIVE 0'+(i+1),k):''}).join('');
+var h='<div class="tag">OPERATION DIRECTIVE / 작전 지령서 · 사건 기록</div><div class="title">'+esc(v('CASE번호','CASE 미지정'))+'</div><div class="subtitle">'+esc(v('CASE명','등록된 작전 없음'))+'</div>'+
+'<div class="grid"><div class="cell"><div class="lbl">OPERATION STATUS / 작전 상태</div><div class="val">'+esc(v('작전상태','대기'))+'</div></div><div class="cell"><div class="lbl">THREAT LEVEL / 위험 등급</div><div class="val">'+esc(v('작전위험도','미평가'))+'</div></div></div>'+
+'<div class="barhead"><span>MISSION PROGRESS / 작전 진행도</span><span>'+(m===null?'미확인':m+'%')+'</span></div>'+(m===null?'':'<div class="bar"><div class="fill" style="width:'+m+'%"></div></div>')+
+'<div class="sect">OBJECTIVES / 작전 목표</div>'+(goals||'<div class="note">등록된 목표 없음</div>')+'<div class="sect">DEPLOYMENT / 투입 현황</div>'+
+line('DEPLOYED PERSONNEL / 투입 인원','투입인원','미지정')+line('COMMANDER / 지휘관','작전지휘관','미지정')+line('FIELD REPORT / 현장 보고','작전상황')+
+'<div class="backrow"><span>OPERATION ARCHIVE 08</span><button class="back" data-home>RETURN TO INDEX</button></div>';
+show('8','OPERATIONS','ARCHIVE',h)}
+function deaths(){
+var h='<div class="tag">PSYCHOLOGICAL RECORD 09</div><div class="title">대원 심리 기록</div>'+
+'<div class="subtitle">현재 정신 상태 및 내면 기록</div>'+
+'<div class="psy-list">'+P.map(function(p){
+var x=p[5],m=n(x+' 정신붕괴도'),thought=v(x+' 속마음','현재 심리 기록 없음');
+return '<div class="psy-item"><div class="psy-head"><div><span class="psy-name">'+esc(p[1])+'</span><span class="psy-role">'+esc(p[3].split(' · ').slice(0,2).join(' · '))+'</span></div><span class="psy-percent">'+(m===null?'—':m+'%')+'</span></div>'+
+'<div class="psy-thought">'+esc(thought)+'</div></div>';
+}).join('')+'</div>'+
+
+'<div class="backrow"><span>PSYCHOLOGICAL RECORD 09</span><button class="back" data-home>RETURN TO INDEX</button></div>';
+show('9','PSYCHOLOGICAL','PERSONNEL',h)}
+function command(){
+var h='<div class="tag">COMMAND CENTER / 통합 상황 보고</div><div class="title">통합 상황 보고</div>'+
+'<div class="grid"><div class="cell"><div class="lbl">PERSONNEL</div><div class="val">7 REGISTERED</div></div><div class="cell"><div class="lbl">OPERATION</div><div class="val">'+esc(v('작전상태','대기'))+'</div></div><div class="cell"><div class="lbl">COMMUNICATION / 통신</div><div class="val">'+esc(v('통신상태','미확인'))+'</div></div><div class="cell"><div class="lbl">ALERT / 경보</div><div class="val">'+esc(v('위험경보','미확인'))+'</div></div></div>'+
+'<div class="sect">PERSONNEL OVERVIEW</div><div class="mini">'+P.map(function(p){var m=n(p[5]+' 정신붕괴도');return '<div>'+esc(p[1])+'<small>'+esc(v(p[5]+' 상태','기록 대기'))+' / MENTAL : '+(m===null?'N/A':m+'%')+'</small></div>'}).join('')+'</div>'+
+line('ANOMALY DETECTION','이상현상감지','미확인')+line('SYSTEM MESSAGE','시스템메시지','신규 메시지 없음')+
+'<div class="backrow"><span>COMMAND CENTER 00</span><button class="back" data-home>RETURN TO INDEX</button></div>';
+show('0','COMMAND','MONITORING',h)}
+function select(k){var p=P.filter(function(x){return x[0]===k})[0];if(p)person(p);else if(k==='8')mission();else if(k==='9')deaths();else if(k==='0')command();else home()}
+r.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b){select(b.dataset.k);return}if(e.target.closest('[data-home]'))home()});
+function update(s){data=s||{};r.querySelectorAll('[data-zello]').forEach(function(el){var k=el.dataset.zello;if(data[k]!=null)el.textContent=data[k]});if(page!=='home')select(page)}
+if(typeof zello!=='undefined'&&typeof zello.on==='function')zello.on(function(s){update(s.fields||{})});
+home();
+})();
+</script>
