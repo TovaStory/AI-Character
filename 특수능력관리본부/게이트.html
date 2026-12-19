@@ -1,0 +1,156 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+.terminal-device {
+  font-family: 'Share Tech Mono', 'Noto Sans KR', monospace;
+  font-weight: 400;
+}
+
+.terminal-device b,
+.terminal-device strong {
+  font-weight: 700;
+}
+</style>
+
+<div class="terminal-device" style="width:100%;box-sizing:border-box;background:transparent;color:#f3e5e5;font-family:'Share Tech Mono','Noto Sans KR',monospace;">
+
+  <div style="width:100%;box-sizing:border-box;padding:7px;background:linear-gradient(145deg,#303840,#151a20 35%,#242b32);border:1px solid #46515b;border-radius:20px;box-shadow:0 8px 22px #0008,inset 0 1px 2px #ffffff20;">
+
+    <!-- 상단 단말기 테두리 -->
+    <div style="min-height:22px;box-sizing:border-box;padding:3px 10px 7px;display:flex;align-items:center;justify-content:space-between;gap:8px;overflow:hidden;">
+      <div style="display:flex;align-items:center;gap:6px;min-width:0;flex-shrink:0;">
+        <span style="width:5px;height:5px;flex-shrink:0;border-radius:50%;background:#ff777e;box-shadow:0 0 5px #ff777e;"></span>
+        <span style="font-size:7px;color:#89969e;letter-spacing:1px;white-space:nowrap;">NEMB / FT-09</span>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0;">
+        <span style="width:3px;height:3px;border-radius:50%;background:#65717a;"></span>
+        <span style="width:3px;height:3px;border-radius:50%;background:#65717a;"></span>
+        <span style="width:3px;height:3px;border-radius:50%;background:#65717a;"></span>
+      </div>
+    </div>
+
+    <!-- 매립형 디스플레이 -->
+    <div style="background:#160d0f;border:1px solid #87454b;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 15px #000b;">
+
+      <!-- 단말기 상단 정보 -->
+      <div style="padding:9px 13px;background:linear-gradient(90deg,#351a1d,#211316);border-bottom:1px solid #794147;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:9px;letter-spacing:2px;color:#ff9a9a;font-weight:bold;">NEMB FIELD TERMINAL</div>
+          <div style="font-size:8px;color:#b47b7f;margin-top:3px;">FT-09 / MK.IV · TACTICAL DEVICE</div>
+        </div>
+        <div style="text-align:right;font-size:8px;color:#ff9a9a;line-height:1.7;">● EMERGENCY MODE<br><span style="color:#b47b7f;">PRIORITY MAXIMUM</span></div>
+      </div>
+
+      <div style="padding:14px;background:#160d0f;">
+
+        <!-- 긴급 경보 제목 -->
+        <div style="border:1px solid #9b4249;background:#351619;padding:12px;text-align:center;">
+          <div style="font-size:9px;color:#ff9b9b;letter-spacing:2px;font-weight:bold;">NEMB / EMERGENCY ALERT</div>
+          <div style="font-size:25px;font-weight:bold;color:#fff0f0;margin:8px 0 5px;">⚠ 긴급 게이트 알림</div>
+          <div style="font-size:8px;color:#e68b91;letter-spacing:1.5px;">EMERGENCY RESPONSE SYSTEM</div>
+        </div>
+
+        <!-- 경보 상태 -->
+        <div style="margin-top:12px;padding:8px 10px;background:#6b2228;color:#fff0f0;display:flex;justify-content:space-between;align-items:center;">
+          <b style="font-size:9px;letter-spacing:1px;">● GATE DETECTED</b>
+          <span style="font-size:8px;">IMMEDIATE RESPONSE REQUIRED</span>
+        </div>
+
+        <!-- 발생 정보 -->
+        <div style="margin-top:12px;border:1px solid #77383e;background:#211417;padding:12px;">
+          <div style="font-size:8px;color:#d17b81;letter-spacing:1.5px;">INCIDENT OVERVIEW</div>
+          <div style="font-size:11px;color:#d9bfc0;margin-top:9px;">발생 시각　{{발생시각}}</div>
+
+          <!-- 게이트 등급 -->
+          <div style="margin-top:12px;padding:12px;background:#351619;border:1px solid #a7474f;text-align:center;">
+            <div style="font-size:8px;color:#e58c91;letter-spacing:2px;">GATE CLASSIFICATION</div>
+            <div style="font-size:30px;font-weight:900;color:#ff777e;margin:5px 0;word-break:break-word;">
+  {{등급표기}}
+</div>
+            <div style="font-size:9px;color:#d9a3a6;">GATE RANK / 위험 등급</div>
+          </div>
+
+          <!-- 발생 지역 -->
+          <div style="margin-top:10px;padding:10px;background:#180f11;border-left:3px solid #d95b64;">
+            <div style="font-size:8px;color:#cf858a;letter-spacing:1px;">LOCATION / 발생 지역</div>
+            <div style="font-size:15px;font-weight:bold;color:#fff0f0;margin-top:5px;word-break:break-word;">{{발생지역}}</div>
+          </div>
+
+          <!-- 현재 상태 -->
+          <div style="margin-top:9px;display:flex;justify-content:space-between;gap:10px;font-size:10px;">
+            <span style="color:#c28d91;">CURRENT STATUS</span>
+            <b style="color:#ff9b9b;text-align:right;">{{현재상태}}</b>
+          </div>
+        </div>
+
+        <!-- 출동 명령 -->
+        <div style="margin-top:12px;border:1px solid #77383e;background:#211417;">
+          <div style="padding:9px 11px;background:#4a1d22;border-bottom:1px solid #77383e;display:flex;justify-content:space-between;">
+            <b style="font-size:10px;color:#ffb3b3;letter-spacing:1px;">01 / DEPLOYMENT ORDER</b>
+            <span style="font-size:8px;color:#e7a0a4;">출동 명령</span>
+          </div>
+
+          <div style="padding:11px;font-size:10px;line-height:1.9;color:#e2c9ca;">
+            <div style="padding-bottom:8px;border-bottom:1px solid #45272b;">
+              <span style="color:#c47b81;">DISPATCH UNIT / 출동 부서</span><br>
+              <b style="color:#fff0f0;">{{출동부서}}</b>
+            </div>
+
+            <div style="padding:8px 0;border-bottom:1px solid #45272b;">
+              <span style="color:#c47b81;">GATE INFORMATION / 게이트 정보</span><br>
+              {{게이트정보}}
+            </div>
+
+            <div style="padding:8px 0;border-bottom:1px solid #45272b;">
+              <span style="color:#c47b81;">MISSION OBJECTIVE / 임무 내용</span><br>
+              {{임무내용}}
+            </div>
+
+            <div style="padding:8px 0;">
+              <span style="color:#c47b81;">RECOMMENDED FORCE / 권장 전력</span><br>
+              <b style="color:#ffb0b0;">{{권장전력}}</b>
+            </div>
+          </div>
+        </div>
+
+        <!-- 특이 사항 -->
+        <div style="margin-top:12px;border:1px solid #a34a50;background:#2a171a;">
+          <div style="padding:9px 11px;background:#512126;border-bottom:1px solid #824047;">
+            <b style="font-size:10px;color:#ffb4b4;letter-spacing:1px;">02 / SPECIAL WARNING</b>
+          </div>
+          <div style="padding:12px;font-size:11px;line-height:1.8;color:#f0d2d3;">{{특이사항}}</div>
+        </div>
+
+        <!-- 최종 경고 -->
+        <div style="margin-top:13px;padding:12px 10px;background:#681f26;border:1px solid #b94e57;text-align:center;">
+          <div style="font-size:12px;font-weight:bold;color:#fff0f0;">⚠ 출동 대상자는 즉시 센터로 집결하십시오.</div>
+          <div style="font-size:8px;color:#e5a5a9;margin-top:6px;letter-spacing:1px;">FAILURE TO COMPLY MAY RESULT IN DISCIPLINARY ACTION</div>
+        </div>
+
+        <!-- 데이터 수신 상태 -->
+        <div style="margin-top:12px;padding:8px 10px;border:1px dashed #8b4148;color:#e58b91;font-size:8px;letter-spacing:1px;display:flex;justify-content:space-between;">
+          <span>EMERGENCY DATA RECEIVED</span>
+          <span>END OF ALERT</span>
+        </div>
+      </div>
+
+      <!-- 화면 하단 -->
+      <div style="padding:8px 12px;background:#211316;border-top:1px solid #71363b;display:flex;justify-content:space-between;font-size:8px;color:#b47b7f;letter-spacing:1px;">
+        <span>PROPERTY OF NEMB</span>
+        <span>FT-09 · SECURE DEVICE</span>
+      </div>
+    </div>
+
+    <!-- 단말기 하단 본체 -->
+    <div style="min-height:13px;padding:5px 9px 0;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:6px;color:#65717a;letter-spacing:1.5px;">MILITARY GRADE TERMINAL</span>
+      <span style="font-size:6px;color:#65717a;letter-spacing:1px;">MK.IV</span>
+    </div>
+
+  </div>
+</div>

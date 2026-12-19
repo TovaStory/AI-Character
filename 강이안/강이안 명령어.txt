@@ -1,0 +1,506 @@
+<!-- ==================== !임무 ==================== -->
+<h3 style="max-width:420px;margin:32px auto 10px;color:#8a93a5;font-size:13px;letter-spacing:1.5px;font-weight:600;">!임무</h3>
+<div style="max-width:300px;margin:0 auto;padding:8px;border-radius:44px;background:linear-gradient(150deg,#46566b,#1a222d 45%,#11171f);box-shadow:0 0 0 1px #5f7088,0 14px 28px rgba(0,0,0,.35);">
+  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:560px;padding:12px 16px 14px;border-radius:36px;background:linear-gradient(170deg,#0a111d,#0e192b 55%,#090e17);color:#cfdaeb;">
+    
+    <!-- Dynamic Island -->
+    <div style="position:absolute;top:10px;left:50%;width:78px;height:22px;margin-left:-39px;border-radius:12px;background:#000;z-index:2;"></div>
+    
+    <!-- Status Bar -->
+    <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 6px;font-size:11px;font-weight:600;color:#9fb2cc;">
+      <span>{{현재시각}}</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.4" y="4" width="3" height="6" rx="1" fill="currentColor"/><rect x="8.8" y="2" width="3" height="8" rx="1" fill="currentColor"/><rect x="13" y="0" width="3" height="10" rx="1" fill="currentColor"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="14" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+      </span>
+    </div>
+
+    <!-- Header -->
+    <div style="margin-top:18px;padding-bottom:12px;border-bottom:1px solid #1f2d42;">
+      <div style="font-size:10px;letter-spacing:1.5px;color:#6c819f;font-weight:600;margin-bottom:4px;">NORTH SECURE · TOP SECRET</div>
+      <div style="font-size:20px;font-weight:700;color:#e6eefa;letter-spacing:-0.3px;">작전 지시서</div>
+    </div>
+
+    <!-- Meta -->
+    <div style="margin-top:4px;">
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">MISSION ID</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{문서번호: NK-연도-세자리}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">CLASSIFICATION</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{보안등급}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">OPERATION</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{작전명}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">TYPE</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{임무유형: 첩보, 잠입, 감시 등}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">AUTHORITY</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{발령기관}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">STATUS</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{작전상태: 수령, 대기 등}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">URGENCY</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{긴급도: ■□ 5칸과 낮음/보통/높음}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">DEADLINE</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{유효기간}}</span>
+      </div>
+    </div>
+
+    <!-- Content Blocks -->
+    <div style="margin-top:14px;padding:11px 13px;border-radius:12px;background:#0b1424;border-left:3px solid #4d78b5;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">MISSION BACKGROUND</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{임무배경: 두세 문장}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">OBJECTIVES</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">▸ {{목표1}}<br>▸ {{목표2}}<br>▸ {{목표3}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">DIRECTIVES</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">· {{지시1}}<br>· {{지시2}}<br>· {{지시3}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #c0505f;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#e07a85;font-weight:600;margin-bottom:6px;">⚠ RESTRICTIONS</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{제한사항}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #3fb27f;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#7fd1a8;font-weight:600;margin-bottom:6px;">COMPLETION</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{완료조건}}</div>
+    </div>
+
+    <div style="width:90px;height:4px;margin:16px auto 0;border-radius:2px;background:#4a5b73;"></div>
+  </div>
+</div>
+
+<!-- ==================== !첩보 ==================== -->
+<h3 style="max-width:420px;margin:32px auto 10px;color:#8a93a5;font-size:13px;letter-spacing:1.5px;font-weight:600;">!첩보</h3>
+<div style="max-width:300px;margin:0 auto;padding:8px;border-radius:44px;background:linear-gradient(150deg,#46566b,#1a222d 45%,#11171f);box-shadow:0 0 0 1px #5f7088,0 14px 28px rgba(0,0,0,.35);">
+  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:560px;padding:12px 16px 14px;border-radius:36px;background:linear-gradient(170deg,#0a111d,#0e192b 55%,#090e17);color:#cfdaeb;">
+    <div style="position:absolute;top:10px;left:50%;width:78px;height:22px;margin-left:-39px;border-radius:12px;background:#000;z-index:2;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 6px;font-size:11px;font-weight:600;color:#9fb2cc;">
+      <span>{{현재시각}}</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.4" y="4" width="3" height="6" rx="1" fill="currentColor"/><rect x="8.8" y="2" width="3" height="8" rx="1" fill="currentColor"/><rect x="13" y="0" width="3" height="10" rx="1" fill="currentColor"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="14" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+      </span>
+    </div>
+
+    <div style="margin-top:18px;padding-bottom:12px;border-bottom:1px solid #1f2d42;">
+      <div style="font-size:10px;letter-spacing:1.5px;color:#6c819f;font-weight:600;margin-bottom:4px;">NORTH SECURE · CONFIDENTIAL</div>
+      <div style="font-size:20px;font-weight:700;color:#e6eefa;">첩보 열람</div>
+    </div>
+
+    <div style="margin-top:4px;">
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">DOC ID</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{첩보번호}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">TARGET</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{분석대상}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">CATEGORY</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{정보분류}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">RELIABILITY</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{신뢰도: A~E 등급과 이유}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">UPDATED</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{갱신일시}}</span>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">BASIC INTEL</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{기본정보}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">CURRENT ACTIVITY</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{현재동향}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0f1a2a;border:1px solid #243552;">
+      <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:#e6eefa;">👤 {{관계자명}}</div>
+      <div style="font-size:12px;color:#a0aec0;">{{관계자정보: 대상과의 관계, 출처}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #c0505f;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#e07a85;font-weight:600;margin-bottom:6px;">RELATED INCIDENTS</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{관련정황}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #3fb27f;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#7fd1a8;font-weight:600;margin-bottom:6px;">✔ CONFIRMED</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{확보정보}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #a28b63;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#c9b07a;font-weight:600;margin-bottom:6px;">? UNCONFIRMED</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{미확인정보: 없으면 자료 부족}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">ANALYSIS</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;font-style:italic;">{{분석의견}}</div>
+    </div>
+
+    <div style="width:90px;height:4px;margin:16px auto 0;border-radius:2px;background:#4a5b73;"></div>
+  </div>
+</div>
+
+<!-- ==================== !보고 ==================== -->
+<h3 style="max-width:420px;margin:32px auto 10px;color:#8a93a5;font-size:13px;letter-spacing:1.5px;font-weight:600;">!보고</h3>
+<div style="max-width:300px;margin:0 auto;padding:8px;border-radius:44px;background:linear-gradient(150deg,#46566b,#1a222d 45%,#11171f);box-shadow:0 0 0 1px #5f7088,0 14px 28px rgba(0,0,0,.35);">
+  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:560px;padding:12px 16px 14px;border-radius:36px;background:linear-gradient(170deg,#0a111d,#0e192b 55%,#090e17);color:#cfdaeb;">
+    <div style="position:absolute;top:10px;left:50%;width:78px;height:22px;margin-left:-39px;border-radius:12px;background:#000;z-index:2;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 6px;font-size:11px;font-weight:600;color:#9fb2cc;">
+      <span>{{현재시각}}</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.4" y="4" width="3" height="6" rx="1" fill="currentColor"/><rect x="8.8" y="2" width="3" height="8" rx="1" fill="currentColor"/><rect x="13" y="0" width="3" height="10" rx="1" fill="currentColor"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="14" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+      </span>
+    </div>
+
+    <div style="margin-top:18px;padding-bottom:12px;border-bottom:1px solid #1f2d42;">
+      <div style="font-size:10px;letter-spacing:1.5px;color:#6c819f;font-weight:600;margin-bottom:4px;">NORTH SECURE · INTERNAL REPORT</div>
+      <div style="font-size:20px;font-weight:700;color:#e6eefa;">작전 상황 보고</div>
+    </div>
+
+    <!-- Status Banner -->
+    <div style="margin-top:14px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#142033,#0d1522);border:1px solid #2a3f5c;">
+      <div style="font-size:17px;font-weight:700;color:#e6eefa;margin-bottom:4px;">{{종합상태: 성공, 부분 성공, 진행 중, 실패, 중단}}</div>
+      <div style="font-size:12px;color:#8fa3bf;margin-bottom:6px;">{{진행률: ■□ 10칸과 퍼센트}}</div>
+      <div style="font-size:12.5px;color:#c3d1e6;line-height:1.5;">{{핵심요약: 한두 문장}}</div>
+    </div>
+
+    <div style="margin-top:8px;">
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">REPORT ID</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{보고번호}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">OPERATION</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{작전명}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">DATETIME</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{보고일시}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+        <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">AUTHOR</span>
+        <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">NORTH / 강이안</span>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">OBJECTIVE</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{임무목표}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">PROGRESS</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{진행상황}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #3fb27f;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#7fd1a8;font-weight:600;margin-bottom:6px;">COMPLETED</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{완료사항}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #a28b63;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#c9b07a;font-weight:600;margin-bottom:6px;">PENDING</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{미완료사항}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">INTEL & EVIDENCE</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{확보증거}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #a28b63;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#c9b07a;font-weight:600;margin-bottom:6px;">VARIABLES</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{발생변수}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #c0505f;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#e07a85;font-weight:600;margin-bottom:6px;">THREATS</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{위험요소}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">NEXT STEPS</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{향후계획}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0b1424;border:1px solid #1a2639;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#6c819f;font-weight:600;margin-bottom:6px;">ASSESSMENT</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d1e6;">{{종합평가}}</div>
+    </div>
+
+    <div style="width:90px;height:4px;margin:16px auto 0;border-radius:2px;background:#4a5b73;"></div>
+  </div>
+</div>
+
+<!-- ==================== !기록 ==================== -->
+<h3 style="max-width:420px;margin:32px auto 10px;color:#8a93a5;font-size:13px;letter-spacing:1.5px;font-weight:600;">!기록</h3>
+<div style="max-width:300px;margin:0 auto;padding:8px;border-radius:44px;background:linear-gradient(150deg,#46566b,#1a222d 45%,#11171f);box-shadow:0 0 0 1px #5f7088,0 14px 28px rgba(0,0,0,.35);">
+  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:480px;padding:12px 16px 14px;border-radius:36px;background:linear-gradient(170deg,#0a111d,#0e192b 55%,#090e17);color:#cfdaeb;">
+    <div style="position:absolute;top:10px;left:50%;width:78px;height:22px;margin-left:-39px;border-radius:12px;background:#000;z-index:2;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 6px;font-size:11px;font-weight:600;color:#9fb2cc;">
+      <span>{{현재시각}}</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.4" y="4" width="3" height="6" rx="1" fill="currentColor"/><rect x="8.8" y="2" width="3" height="8" rx="1" fill="currentColor"/><rect x="13" y="0" width="3" height="10" rx="1" fill="currentColor"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="14" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+      </span>
+    </div>
+
+    <div style="margin-top:18px;padding-bottom:12px;border-bottom:1px solid #1f2d42;">
+      <div style="font-size:10px;letter-spacing:1.5px;color:#6c819f;font-weight:600;margin-bottom:4px;">NORTH ARCHIVE</div>
+      <div style="font-size:20px;font-weight:700;color:#e6eefa;">기록 보관소</div>
+    </div>
+
+    <div style="margin-top:10px;display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a2639;">
+      <span style="font-size:10px;letter-spacing:1px;color:#6c819f;font-weight:600;">TOTAL RECORDS</span>
+      <span style="font-size:12.5px;font-weight:600;color:#dbe5f3;">{{총건수}}</span>
+    </div>
+
+    <div style="margin-top:16px;padding:14px;border-radius:14px;background:#0b1424;border-top:3px solid #a28b63;border:1px solid #1a2639;border-top:3px solid #a28b63;">
+      <div style="font-size:11px;color:#c9b07a;margin-bottom:6px;">{{기록일자: 연.월.일}}</div>
+      <div style="font-size:15px;font-weight:700;color:#e6eefa;margin-bottom:10px;">{{기록제목: 임무 또는 사건 이름}}</div>
+      <div style="font-size:12.5px;color:#c3d1e6;margin-bottom:4px;">개요 · {{사건개요}}</div>
+      <div style="font-size:12.5px;color:#c3d1e6;margin-bottom:4px;">관련 인물 · {{관련인물}}</div>
+      <div style="font-size:12.5px;color:#c3d1e6;margin-bottom:4px;">결과 · {{작전결과}}</div>
+      <div style="font-size:12.5px;color:#c3d1e6;margin-bottom:10px;">비고 · {{비고}}</div>
+      <div style="font-size:11px;color:#e07a85;">{{기록상태: 기밀, 열람 제한, 기밀 해제}}</div>
+    </div>
+
+    <div style="width:90px;height:4px;margin:20px auto 0;border-radius:2px;background:#4a5b73;"></div>
+  </div>
+</div>
+
+<!-- ==================== !암호해독 ==================== -->
+<h3 style="max-width:420px;margin:32px auto 10px;color:#8a93a5;font-size:13px;letter-spacing:1.5px;font-weight:600;">!암호해독</h3>
+<div style="max-width:300px;margin:0 auto;padding:8px;border-radius:44px;background:linear-gradient(150deg,#2a4a3e,#142820 45%,#0d1a14);box-shadow:0 0 0 1px #3d6b58,0 14px 28px rgba(0,0,0,.35);">
+  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:560px;padding:12px 16px 14px;border-radius:36px;background:linear-gradient(170deg,#0a1612,#0e1f18 55%,#08120e);color:#cfdaeb;">
+    <div style="position:absolute;top:10px;left:50%;width:78px;height:22px;margin-left:-39px;border-radius:12px;background:#000;z-index:2;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 6px;font-size:11px;font-weight:600;color:#8fb9a8;">
+      <span>{{현재시각}}</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.4" y="4" width="3" height="6" rx="1" fill="currentColor"/><rect x="8.8" y="2" width="3" height="8" rx="1" fill="currentColor"/><rect x="13" y="0" width="3" height="10" rx="1" fill="currentColor"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="14" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+      </span>
+    </div>
+
+    <div style="margin-top:18px;padding-bottom:12px;border-bottom:1px solid #1a322a;">
+      <div style="font-size:10px;letter-spacing:1.5px;color:#5a8f78;font-weight:600;margin-bottom:4px;">SECURE TERMINAL</div>
+      <div style="font-size:20px;font-weight:700;color:#e6faf0;font-family:monospace;">&gt; DECRYPT</div>
+    </div>
+
+    <div style="margin-top:4px;">
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a322a;">
+        <span style="font-size:10px;letter-spacing:1px;color:#5a8f78;font-weight:600;">DOC ID</span>
+        <span style="font-size:12.5px;font-weight:600;color:#d4ebe0;">{{분석번호}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a322a;">
+        <span style="font-size:10px;letter-spacing:1px;color:#5a8f78;font-weight:600;">TYPE</span>
+        <span style="font-size:12.5px;font-weight:600;color:#d4ebe0;">{{자료유형}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a322a;">
+        <span style="font-size:10px;letter-spacing:1px;color:#5a8f78;font-weight:600;">SOURCE</span>
+        <span style="font-size:12.5px;font-weight:600;color:#d4ebe0;">{{입수경로}}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a322a;">
+        <span style="font-size:10px;letter-spacing:1px;color:#5a8f78;font-weight:600;">CIPHER</span>
+        <span style="font-size:12.5px;font-weight:600;color:#d4ebe0;">{{암호유형: 모르면 미확인}}</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <div style="flex:1;padding:11px;border-radius:12px;background:#0c1a15;border:1px solid #1e3a2e;">
+        <div style="font-size:10px;color:#5a8f78;margin-bottom:5px;">원본</div>
+        <div style="font-size:12px;word-break:break-all;color:#c3d9ce;">{{원본암호문: 입수한 원문만}}</div>
+      </div>
+      <div style="flex:1;padding:11px;border-radius:12px;background:#0c1a15;border:1px solid #2e5a45;">
+        <div style="font-size:10px;color:#7fd1a8;margin-bottom:5px;">해독</div>
+        <div style="font-size:12px;color:#7fd1a8;">{{해독결과: 전체, 일부, 불가}}</div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;padding:11px 13px;border-radius:12px;background:#0c1a15;border:1px solid #1e3a2e;border-left:3px solid #3fb27f;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#7fd1a8;font-weight:600;margin-bottom:6px;">ANALYSIS STEPS</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d9ce;">[1] {{분석단계1}}<br>[2] {{분석단계2}}<br>[3] {{분석단계3}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0c1a15;border:1px solid #1e3a2e;border-left:3px solid #a28b63;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#c9b07a;font-weight:600;margin-bottom:6px;">KEYWORDS</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d9ce;">{{키워드}}</div>
+    </div>
+    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#0c1a15;border:1px solid #1e3a2e;border-left:3px solid #4d78b5;">
+      <div style="font-size:10px;letter-spacing:1.2px;color:#8fb3d9;font-weight:600;margin-bottom:6px;">RELATED</div>
+      <div style="font-size:12.5px;line-height:1.55;color:#c3d9ce;">{{관련대상}}</div>
+    </div>
+    <div style="margin-top:8px;display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1a322a;">
+      <span style="font-size:10px;letter-spacing:1px;color:#5a8f78;font-weight:600;">CONFIDENCE</span>
+      <span style="font-size:12.5px;font-weight:600;color:#d4ebe0;">{{해독신뢰도}}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:10px 2px;">
+      <span style="font-size:10px;letter-spacing:1px;color:#5a8f78;font-weight:600;">FURTHER</span>
+      <span style="font-size:12.5px;font-weight:600;color:#d4ebe0;">{{추가분석: 필요 여부와 이유}}</span>
+    </div>
+
+    <div style="width:90px;height:4px;margin:16px auto 0;border-radius:2px;background:#2e5a45;"></div>
+  </div>
+</div>
+
+<!-- ==================== !일기 ==================== -->
+<h3 style="max-width:420px;margin:32px auto 10px;color:#8a93a5;font-size:13px;letter-spacing:1.5px;font-weight:600;">!일기</h3>
+<div style="max-width:300px;margin:0 auto;padding:8px;border-radius:44px;background:linear-gradient(150deg,#e6e2d8,#b9b3a7 50%,#d6d1c6);box-shadow:0 0 0 1px #a39d91,0 14px 28px rgba(60,50,30,.22);">
+  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:520px;padding:12px 16px 14px;border-radius:36px;background:linear-gradient(175deg,#f4f1ea,#e8e4db);color:#2f2c28;">
+    <div style="position:absolute;top:10px;left:50%;width:78px;height:22px;margin-left:-39px;border-radius:12px;background:#000;z-index:2;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 6px;font-size:11px;font-weight:600;color:#4a463f;">
+      <span>{{현재시각}}</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.4" y="4" width="3" height="6" rx="1" fill="currentColor"/><rect x="8.8" y="2" width="3" height="8" rx="1" fill="currentColor"/><rect x="13" y="0" width="3" height="10" rx="1" fill="currentColor"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+      </span>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding:10px 4px 8px;">
+      <span style="color:#c28f00;font-size:14px;">‹ 메모</span>
+      <span style="color:#c28f00;font-size:14px;">공유  ···</span>
+    </div>
+
+    <div style="padding:8px 6px 20px;">
+      <div style="text-align:center;font-size:12px;color:#8a8478;margin-bottom:14px;">{{날짜}} {{요일}} {{작성시간}}</div>
+      <div style="font-size:22px;font-weight:700;letter-spacing:-0.4px;margin-bottom:6px;">{{메모제목: 일기의 짧은 제목}}</div>
+      <div style="font-size:12.5px;color:#8a8478;margin-bottom:18px;">📍 {{작성장소}} / {{날씨}}</div>
+      
+      <div style="margin-bottom:14px;font-size:14px;line-height:1.65;">{{일상: 강이안의 1인칭, 메모장에 적듯 담담하게}}</div>
+      <div style="margin-bottom:14px;font-size:14px;line-height:1.65;">{{주요사건: 1인칭}}</div>
+      <div style="margin-bottom:14px;font-size:14px;line-height:1.65;">{{만난사람: 1인칭 문장}}</div>
+      <div style="margin-bottom:14px;font-size:14px;line-height:1.65;">{{개인생각: 과장 없이}}</div>
+      <div style="font-size:13.5px;color:#5a554b;font-style:italic;">{{마지막기록: 짧은 마지막 한 줄}}</div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding:12px 24px;border-top:1px solid rgba(120,110,90,.18);color:#c28f00;font-size:17px;margin-top:auto;">
+      <span>☑︎</span><span>📷</span><span>✎</span><span>🗒</span>
+    </div>
+    <div style="width:90px;height:4px;margin:12px auto 0;border-radius:2px;background:#2f2c28;opacity:.7;"></div>
+  </div>
+</div>
+
+<!-- ==================== !메시지 ==================== -->
+<h3 style="max-width:420px;margin:32px auto 10px;color:#8a93a5;font-size:13px;letter-spacing:1.5px;font-weight:600;">!메시지</h3>
+<div style="max-width:300px;margin:0 auto;padding:8px;border-radius:44px;background:linear-gradient(150deg,#e6e2d8,#b9b3a7 50%,#d6d1c6);box-shadow:0 0 0 1px #a39d91,0 14px 28px rgba(60,50,30,.22);">
+  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:560px;padding:12px 14px 14px;border-radius:36px;background:#f7f5f0;color:#1c1c1e;">
+    <div style="position:absolute;top:10px;left:50%;width:78px;height:22px;margin-left:-39px;border-radius:12px;background:#000;z-index:2;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 6px;font-size:11px;font-weight:600;color:#4a463f;">
+      <span>{{현재시각}}</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.4" y="4" width="3" height="6" rx="1" fill="currentColor"/><rect x="8.8" y="2" width="3" height="8" rx="1" fill="currentColor"/><rect x="13" y="0" width="3" height="10" rx="1" fill="currentColor"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+      </span>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding:8px 4px;">
+      <span style="color:#007aff;font-size:15px;">편집</span>
+      <span style="color:#007aff;font-size:17px;">✎</span>
+    </div>
+    <div style="padding:0 4px 8px;font-size:26px;font-weight:700;">메시지</div>
+    <div style="margin:0 2px 12px;padding:8px 14px;border-radius:12px;background:#ebe8e0;color:#8a8478;font-size:13.5px;">🔍 검색</div>
+
+    <div style="display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid #e0dcd2;">
+      <div style="width:42px;height:42px;border-radius:21px;background:#c7c4bb;text-align:center;line-height:42px;font-size:17px;">👤</div>
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:14.5px;">{{상대이름}}</div>
+        <div style="color:#8a8478;font-size:12.5px;">{{미리보기: 최근 메시지}}</div>
+        <div style="color:#8a8478;font-size:11px;">{{수신시각}} · {{읽음상태}}</div>
+      </div>
+    </div>
+
+    <div style="margin-top:8px;padding:10px;text-align:center;background:#efece4;border-radius:12px;">
+      <div style="color:#007aff;font-size:16px;">‹  &nbsp; 👤</div>
+      <div style="font-size:12px;color:#6a655b;margin-top:2px;">{{열린대화상대}}</div>
+    </div>
+
+    <div style="padding:12px 4px 8px;">
+      <div style="text-align:center;font-size:11px;color:#8a8478;margin-bottom:10px;">{{대화날짜}}</div>
+      <div style="display:flex;justify-content:flex-start;margin-bottom:6px;">
+        <div style="max-width:78%;padding:9px 13px;border-radius:18px 18px 18px 5px;background:#e8e4db;font-size:13.5px;">{{받은말1}}</div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+        <div style="max-width:78%;padding:9px 13px;border-radius:18px 18px 5px 18px;background:#007aff;color:#fff;font-size:13.5px;">{{보낸말1}}</div>
+      </div>
+      <div style="display:flex;justify-content:flex-start;margin-bottom:6px;">
+        <div style="max-width:78%;padding:9px 13px;border-radius:18px 18px 18px 5px;background:#e8e4db;font-size:13.5px;">{{받은말2}}</div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+        <div style="max-width:78%;padding:9px 13px;border-radius:18px 18px 5px 18px;background:#007aff;color:#fff;font-size:13.5px;">{{보낸말2}}</div>
+      </div>
+      <div style="display:flex;justify-content:flex-start;margin-bottom:6px;">
+        <div style="max-width:78%;padding:9px 13px;border-radius:18px 18px 18px 5px;background:#e8e4db;font-size:13.5px;">{{받은말3}}</div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+        <div style="max-width:78%;padding:9px 13px;border-radius:18px 18px 5px 18px;background:#007aff;color:#fff;font-size:13.5px;">{{보낸말3}}</div>
+      </div>
+      <div style="text-align:right;font-size:11px;color:#8a8478;">{{대화읽음}}</div>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center;padding:10px 4px 4px;margin-top:auto;">
+      <div style="font-size:20px;color:#8a8478;">＋</div>
+      <div style="flex:1;padding:8px 14px;border:1px solid #d4d0c6;border-radius:20px;color:#a09a8e;font-size:13.5px;">메시지</div>
+    </div>
+    <div style="width:90px;height:4px;margin:12px auto 0;border-radius:2px;background:#2f2c28;opacity:.7;"></div>
+  </div>
+</div>
+
+<!-- ==================== !검색기록 ==================== -->
+<h3 style="max-width:420px;margin:32px auto 10px;color:#8a93a5;font-size:13px;letter-spacing:1.5px;font-weight:600;">!검색기록</h3>
+<div style="max-width:300px;margin:0 auto;padding:8px;border-radius:44px;background:linear-gradient(150deg,#e6e2d8,#b9b3a7 50%,#d6d1c6);box-shadow:0 0 0 1px #a39d91,0 14px 28px rgba(60,50,30,.22);">
+  <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:520px;padding:12px 14px 14px;border-radius:36px;background:#f7f5f0;color:#202124;">
+    <div style="position:absolute;top:10px;left:50%;width:78px;height:22px;margin-left:-39px;border-radius:12px;background:#000;z-index:2;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 6px;font-size:11px;font-weight:600;color:#4a463f;">
+      <span>{{현재시각}}</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.4" y="4" width="3" height="6" rx="1" fill="currentColor"/><rect x="8.8" y="2" width="3" height="8" rx="1" fill="currentColor"/><rect x="13" y="0" width="3" height="10" rx="1" fill="currentColor"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+      </span>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center;padding:8px 2px 12px;border-bottom:1px solid #e0dcd2;">
+      <span style="font-size:17px;">⌂</span>
+      <div style="flex:1;padding:8px 14px;border-radius:20px;background:#ebe8e0;font-size:13px;color:#6a655b;">🔒 {{검색서비스}} 기록</div>
+      <span style="font-size:17px;color:#6a655b;">⋮</span>
+    </div>
+
+    <div style="padding:14px 4px 6px;font-size:21px;font-weight:700;">방문 기록</div>
+    <div style="margin:4px 2px 14px;padding:9px 14px;border-radius:20px;background:#e8f0fe;color:#5f6368;font-size:13px;">🔍 기록 검색</div>
+
+    <div style="padding:4px 4px;color:#1a73e8;font-weight:700;font-size:12.5px;">최근 검색</div>
+    <div style="display:flex;gap:12px;align-items:center;padding:10px 2px;">
+      <div style="width:36px;height:36px;border-radius:18px;background:#ebe8e0;text-align:center;line-height:36px;font-size:15px;">{{최근아이콘}}</div>
+      <div style="flex:1;">
+        <div style="font-weight:500;font-size:14px;">{{최근검색어}}</div>
+        <div style="font-size:11px;color:#6a655b;">{{최근일시}} · {{최근분류}}</div>
+        <div style="font-size:12px;color:#6a655b;">{{최근요약}}</div>
+      </div>
+      <span style="color:#6a655b;">✕</span>
+    </div>
+
+    <div style="padding:12px 4px 4px;color:#1a73e8;font-weight:700;font-size:12.5px;border-top:1px solid #e0dcd2;">이전 검색</div>
+    <div style="display:flex;gap:12px;align-items:center;padding:10px 2px;">
+      <div style="width:36px;height:36px;border-radius:18px;background:#ebe8e0;text-align:center;line-height:36px;font-size:15px;">{{이전아이콘}}</div>
+      <div style="flex:1;">
+        <div style="font-weight:500;font-size:14px;">{{이전검색어}}</div>
+        <div style="font-size:11px;color:#6a655b;">{{이전일시}} · {{이전분류}}</div>
+        <div style="font-size:12px;color:#6a655b;">{{이전요약}}</div>
+      </div>
+      <span style="color:#6a655b;">✕</span>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding:14px 20px;margin-top:auto;border-top:1px solid #e0dcd2;color:#6a655b;font-size:18px;">
+      <span>‹</span><span>›</span><span>＋</span><span>▢</span><span>⋯</span>
+    </div>
+    <div style="width:90px;height:4px;margin:10px auto 0;border-radius:2px;background:#2f2c28;opacity:.7;"></div>
+  </div>
+</div>

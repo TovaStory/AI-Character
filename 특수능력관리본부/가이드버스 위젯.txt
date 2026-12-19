@@ -1,0 +1,224 @@
+<!-- zello-cast: {"items":[{"name":"유형","kind":"text"},{"name":"날짜시간","kind":"text"},{"name":"날씨","kind":"text"},{"name":"위치","kind":"text"},{"name":"작전상태","kind":"text"},{"name":"폭주율","kind":"num"},{"name":"폭주단계","kind":"text"},{"name":"캐릭터현재상태","kind":"text"},{"name":"출력","kind":"num"},{"name":"제어","kind":"num"},{"name":"캐릭터복장","kind":"text"},{"name":"캐릭터속마음","kind":"text"},{"name":"캐릭터현재행동","kind":"text"},{"name":"이름","kind":"text"},{"name":"가이딩잔량","kind":"num"},{"name":"가이드현재상태","kind":"text"},{"name":"가이딩효율","kind":"num"},{"name":"가이드복장","kind":"text"},{"name":"가이드현재행동","kind":"text"},{"name":"작전명","kind":"text"},{"name":"게이트등급","kind":"text"},{"name":"위험도","kind":"text"},{"name":"게이트위치","kind":"text"},{"name":"게이트환경","kind":"text"},{"name":"위협개체","kind":"text"},{"name":"특수위험","kind":"text"},{"name":"작전목표","kind":"text"},{"name":"투입인원","kind":"text"},{"name":"작전지휘관","kind":"text"},{"name":"캐릭터수당","kind":"text"},{"name":"가이드수당","kind":"text"}],"people":["{{char}}","{{user}}"]} -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Noto+Sans+KR:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.hud{background:#070d10;color:#c8e0de;border:2px solid #1a3a3f;border-radius:6px;font-family:'Share Tech Mono','Noto Sans KR',monospace;font-size:12px;line-height:1.45;box-shadow:0 0 0 1px #0d2226,0 0 20px #00b4aa26;overflow:hidden;position:relative}
+.terminal-header{background:linear-gradient(90deg,#0a1c20,#0f2a2f);border-bottom:1px solid #1e4a50;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+.terminal-title{font-size:11px;font-weight:700;color:#5eead4;letter-spacing:1.5px}
+.terminal-title span{color:#94a3b8;font-weight:400}
+.status-dot{width:8px;height:8px;background:#34d399;border-radius:50%;box-shadow:0 0 6px #34d399}
+.top{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1a3a3f;border-bottom:1px solid #1a3a3f}
+.top>div{background:#0b151a;padding:8px 10px}
+.label{font-size:9px;color:#5b7c82;letter-spacing:.8px;margin-bottom:2px}
+.value{font-size:11px;color:#e2f0ef;overflow-wrap:anywhere;white-space:pre-wrap}
+.unit{padding:14px 12px;border-bottom:1px solid #1a3a3f}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.name-area{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.name{font-weight:700;font-size:13px;color:#f1f5f9}
+.current-state{font-size:11px;color:#e2e8f0}
+.side-info{font-size:11px;color:#2dd4bf;background:#2dd4bf14;padding:3px 8px;border-radius:3px;border:1px solid #2dd4bf33;white-space:nowrap;letter-spacing:.3px}
+.gauge-row{display:flex;align-items:center;gap:12px}
+.number-wrap{display:flex;flex-direction:column;align-items:flex-start;min-width:58px;flex-shrink:0}
+.number{font-size:22px;font-weight:700;color:#5eead4;line-height:1.1}
+.gauge-label{font-size:10px;color:#5b7c82;margin-top:1px;letter-spacing:.5px}
+.track{height:8px;background:#1a2e33;flex:1;border-radius:2px;overflow:hidden;border:1px solid #243f45}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,#2dd4bf,#5eead4);border-radius:2px;transition:width .4s ease}
+.fill.red{background:linear-gradient(90deg,#e11d48,#fb7185)}
+/* 일반인: 회색화 */
+.unit.civ .name,.unit.civ .current-state{color:#8b9296}
+.unit.civ .side-info{color:#8b9296;background:#8b929614;border-color:#8b929633}
+.unit.civ .number,.unit.civ .gauge-label{color:#6b7280}
+.unit.civ .track{background:#24282b;border-color:#3a4044}
+.unit.civ .fill{width:100%!important;background:#4b5257}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1a3a3f}
+.control{background:#0b151a}
+details{width:100%}
+summary{padding:11px 10px;color:#5eead4;font-size:11px;font-weight:700;text-align:center;cursor:pointer;list-style:none;letter-spacing:.5px;background:#0f1f24;transition:background .2s}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";margin-left:6px;font-size:12px}
+details[open] summary:after{content:"－"}
+details[open] summary{background:#132a30;border-bottom:1px solid #1a3a3f}
+.content{padding:10px 12px 12px}
+.block{padding:8px 0;border-bottom:1px solid #1a2e33}
+.block:last-child{border:0}
+.block .label{display:block;margin-bottom:4px;color:#5eead4;font-size:10px}
+.thought{color:#d4c4a0;font-style:italic}
+.action{color:#a5f3fc;margin-top:6px}
+.waiting{padding:28px 10px;text-align:center;color:#5b7c82;font-size:11px;letter-spacing:1.5px}
+.footer{font-size:9px;color:#3d5c62;text-align:right;padding:7px 12px;background:#080e11;border-top:1px solid #1a3a3f;letter-spacing:1px}
+</style>
+
+<div class="hud">
+<div class="terminal-header">
+<div class="terminal-title">NEMB // <span>SECURE TACTICAL TERMINAL</span></div>
+<div class="status-dot"></div>
+</div>
+<div class="top">
+<div><div class="label">DATE / TIME</div><div class="value" data-zello="{{char}} 날짜시간">기록 대기</div></div>
+<div><div class="label">WEATHER</div><div class="value" data-zello="{{char}} 날씨">기록 대기</div></div>
+<div><div class="label">LOCATION</div><div class="value" data-zello="{{char}} 위치">기록 대기</div></div>
+<div><div class="label">STATUS</div><div class="value" data-zello="{{char}} 작전상태">대기</div></div>
+</div>
+
+<div class="unit">
+<div class="head">
+<div class="name-area">
+<span class="name">ESPER · {{char}}</span>
+<span class="current-state" data-zello="{{char}} 캐릭터현재상태">기록 대기</span>
+</div>
+<span class="side-info">⚡ 제어</span>
+</div>
+<div class="gauge-row">
+<div class="number-wrap">
+<span class="number"><span id="rampage-value">0</span>%</span>
+<span class="gauge-label">폭주율</span>
+</div>
+<div class="track"><div class="fill red" data-gauge="{{char}} 폭주율"></div></div>
+</div>
+</div>
+
+<div class="unit" id="user-unit">
+<div class="head">
+<div class="name-area">
+<span class="name"><span class="user-role">GUIDE</span> · <span data-zello="{{user}} 이름">{{user}}</span></span>
+<span class="current-state" data-zello="{{user}} 가이드현재상태">기록 대기</span>
+</div>
+<span class="side-info" id="user-badge">💧 잔량</span>
+</div>
+<div class="gauge-row">
+<div class="number-wrap">
+<span class="number" id="user-number">0%</span>
+<span class="gauge-label" id="user-label">가이딩 잔량</span>
+</div>
+<div class="track"><div class="fill" id="user-fill"></div></div>
+</div>
+</div>
+
+<div class="controls">
+<div class="control">
+<details>
+<summary>상세 상태 정보</summary>
+<div class="content">
+<div class="block">
+<span class="label">ESPER · {{char}}</span>
+<div class="value">복장 | <span data-zello="{{char}} 캐릭터복장">기록 없음</span></div>
+<div class="value action">현재 행동 | <span data-zello="{{char}} 캐릭터현재행동">기록 없음</span></div>
+<div class="value thought" style="margin-top:6px" data-zello="{{char}} 캐릭터속마음">속마음 기록 없음</div>
+</div>
+<div class="block">
+<span class="label"><span class="user-role">GUIDE</span> · {{user}}</span>
+<div class="value">복장 | <span data-zello="{{user}} 가이드복장">기록 없음</span></div>
+<div class="value action">현재 행동 | <span data-zello="{{user}} 가이드현재행동">기록 없음</span></div>
+</div>
+</div>
+</details>
+</div>
+
+<div class="control">
+<details id="mission-toggle">
+<summary>현재 작전 정보</summary>
+<div class="content">
+<div id="mission-wait" class="waiting">작전 대기 중</div>
+<div id="mission-data" style="display:none">
+<div class="block">
+<span class="label">MISSION · 작전명</span>
+<div class="value" data-zello="{{char}} 작전명">미지정</div>
+</div>
+<div class="block">
+<span class="label">GATE · 등급 / 위험도</span>
+<div class="value"><span data-zello="{{char}} 게이트등급">미확인</span> · <span data-zello="{{char}} 위험도">미평가</span></div>
+<div class="value" style="margin-top:4px" data-zello="{{char}} 게이트위치">위치 미확인</div>
+<div class="value" data-zello="{{char}} 게이트환경">환경 미확인</div>
+</div>
+<div class="block">
+<span class="label">THREAT · 위협 개체</span>
+<div class="value" data-zello="{{char}} 위협개체">미확인</div>
+</div>
+<div class="block">
+<span class="label">ANOMALY · 특수 위험</span>
+<div class="value" data-zello="{{char}} 특수위험">미확인</div>
+</div>
+<div class="block">
+<span class="label">OBJECTIVE · 작전 목표</span>
+<div class="value" data-zello="{{char}} 작전목표">미지정</div>
+</div>
+<div class="block">
+<span class="label">PERSONNEL · 투입 인원</span>
+<div class="value" data-zello="{{char}} 투입인원">미지정</div>
+<div class="value" style="margin-top:4px">지휘관 | <span data-zello="{{char}} 작전지휘관">미지정</span></div>
+</div>
+<div class="block">
+<span class="label">SORTIE PAY · 출동 수당</span>
+<div class="value">{{char}} | <span data-zello="{{char}} 캐릭터수당">미정</span></div>
+<div class="value" id="user-pay">{{user}} | <span data-zello="{{char}} 가이드수당">미정</span></div>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div style="display:none"><span data-zello="{{user}} 유형"></span><span data-zello="{{user}} 폭주율"></span><span data-zello="{{user}} 가이딩잔량"></span><span data-zello="{{char}} 폭주율"></span></div>
+<div class="footer">NEMB · SECURE TACTICAL SYSTEM · CLASSIFIED</div>
+</div>
+
+<script>
+(function(){
+var MODES={
+guide:{role:'GUIDE',badge:'💧 잔량',label:'가이딩 잔량',key:'{{user}} 가이딩잔량'},
+esper:{role:'ESPER',badge:'⚡ 제어',label:'폭주율',key:'{{user}} 폭주율'},
+civ:{role:'CIVILIAN',badge:'🛡 보호 대상',label:'비각성',key:null}
+};
+var mode='guide';
+function num(v){
+var n=parseFloat(String(v==null?'':v).replace(/[^0-9.-]/g,''));
+return Number.isFinite(n)?Math.max(0,Math.min(100,n)):null;
+}
+function byId(id){return document.getElementById(id);}
+function updateUser(fields){
+var type=String(fields['{{user}} 유형']||'');
+var next=/에스퍼/.test(type)?'esper':/일반|민간|비각성/.test(type)?'civ':/가이드/.test(type)?'guide':mode;
+var changed=next!==mode;
+mode=next;
+var m=MODES[mode];
+byId('user-unit').classList.toggle('civ',mode==='civ');
+byId('user-fill').classList.toggle('red',mode==='esper');
+byId('user-badge').textContent=m.badge;
+byId('user-label').textContent=m.label;
+byId('user-pay').style.display=mode==='civ'?'none':'';
+document.querySelectorAll('.user-role').forEach(function(el){el.textContent=m.role;});
+var value=m.key?num(fields[m.key]):null;
+if(mode==='civ'){
+byId('user-number').textContent='--';
+}else if(value!==null){
+byId('user-number').textContent=value+'%';
+byId('user-fill').style.width=value+'%';
+}else if(changed){
+byId('user-number').textContent='0%';
+byId('user-fill').style.width='0%';
+}
+}
+function update(fields){
+document.querySelectorAll('[data-zello]').forEach(function(el){
+var key=el.getAttribute('data-zello');
+if(Object.prototype.hasOwnProperty.call(fields,key))el.textContent=String(fields[key]);
+});
+if(Object.prototype.hasOwnProperty.call(fields,'{{char}} 폭주율')){
+var v=num(fields['{{char}} 폭주율']);
+byId('rampage-value').textContent=v!==null?v:'0';
+}
+document.querySelectorAll('[data-gauge]').forEach(function(el){
+var value=num(fields[el.getAttribute('data-gauge')]);
+if(value!==null)el.style.width=value+'%';
+});
+updateUser(fields);
+var status=String(fields['{{char}} 작전상태']||'');
+var active=/작전 중|작전중|진행|진입|교전|공략|철수/.test(status);
+byId('mission-wait').style.display=active?'none':'block';
+byId('mission-data').style.display=active?'block':'none';
+if(!active)byId('mission-toggle').open=false;
+}
+if(typeof zello!=='undefined'&&typeof zello.on==='function'){
+zello.on(function(s){update(s.fields||{});});
+}
+})();
+</script>

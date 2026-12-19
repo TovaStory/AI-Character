@@ -1,0 +1,160 @@
+
+<div style="width:100%;box-sizing:border-box;background:transparent;font-family:Arial,'Malgun Gothic',sans-serif;color:#333;">
+<div style="padding:7px;background:linear-gradient(145deg,#303840,#151a20,#242b32);border:1px solid #46515b;border-radius:18px;box-shadow:0 8px 22px #0008;">
+<div style="padding:4px 10px 8px;display:flex;justify-content:space-between;align-items:center;">
+<span style="font-size:7px;color:#89969e;letter-spacing:1px;">● NEMB / FT-09</span>
+<span style="font-size:7px;color:#65717a;">● ● ●</span>
+</div>
+
+<div style="background:#fff;border:1px solid #59636b;border-radius:10px;overflow:hidden;">
+
+<!-- 단말기 상단 -->
+<div style="padding:9px 12px;background:#202c34;border-bottom:1px solid #46515b;display:flex;justify-content:space-between;align-items:center;">
+<div>
+<div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#a8d4d8;letter-spacing:2px;">NEMB FIELD TERMINAL</div>
+<div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:#8cabb3;">FT-09 / MK.IV · TACTICAL DEVICE</div>
+</div>
+<div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:#a8d4d8;text-align:right;">● SECURE DOCUMENT<br>ACCESS VERIFIED</div>
+</div>
+
+<!-- 메일 헤더 -->
+<div style="padding:20px 18px 16px;border-bottom:1px solid #eee;">
+<div style="font-size:20px;font-weight:600;margin-bottom:18px;line-height:1.5;">[NEMB] {{지급월}} 급여 명세서 및 지급 안내</div>
+<div style="display:flex;gap:10px;">
+<div style="width:39px;height:39px;flex-shrink:0;border-radius:50%;background:#e8edf0;display:flex;align-items:center;justify-content:center;color:#496674;font-weight:bold;">N</div>
+<div style="flex:1;min-width:0;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;font-size:12px;">
+<b>NEMB 인사·재무관리부</b><span style="font-size:10px;color:#888;">nemb.hr.finance@nemb.go.kr</span>
+<span style="font-size:10px;color:#888;">{{발송일시}}</span>
+</div>
+<div style="font-size:11px;color:#777;margin-top:6px;">받는 사람: {{이름}} <span style="color:#aaa;">&lt;{{사내메일주소}}&gt;</span> ▾</div>
+<div style="margin-top:11px;padding:6px 9px;border:1px solid #e2e5e7;border-radius:4px;background:#fafafa;font-size:10px;color:#555;display:inline-block;"><span style="color:#c75b52;font-weight:bold;">PDF</span>　급여명세서_{{지급월}}_{{이름}}.pdf</div>
+</div>
+</div>
+</div>
+
+<!-- 메일 본문 -->
+<div style="padding:20px 18px 8px;font-size:13px;line-height:1.9;">
+<p style="margin:0 0 15px;">{{이름}} 님, 안녕하십니까.</p>
+<p style="margin:0 0 15px;">NEMB 인사·재무관리부입니다.</p>
+<p style="margin:0 0 15px;">{{지급월}}분 급여가 아래와 같이 산정되어 안내드립니다. 지급 내역 및 공제 내역을 확인해 주시기 바라며, 급여와 관련하여 문의 사항이 있는 경우 인사·재무관리부로 연락 바랍니다.</p>
+</div>
+
+<!-- 급여 명세서 -->
+<div style="margin:12px 18px 20px;">
+<div style="border-bottom:2px solid #444;padding-bottom:8px;">
+<div style="font-size:16px;font-weight:bold;">급여 명세서</div>
+<div style="font-size:11px;color:#888;margin-top:4px;">PAYROLL STATEMENT</div>
+</div>
+
+<table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;line-height:1.5;">
+<tr>
+<th style="width:18%;padding:6px;text-align:left;background:#f5f5f5;border:1px solid #ddd;font-weight:normal;">성명</th><td style="width:32%;padding:6px;border:1px solid #ddd;">{{이름}}</td>
+<th style="width:18%;padding:6px;text-align:left;background:#f5f5f5;border:1px solid #ddd;font-weight:normal;">소속</th><td style="width:32%;padding:6px;border:1px solid #ddd;">{{소속}}</td>
+</tr>
+<tr>
+<th style="padding:6px;text-align:left;background:#f5f5f5;border:1px solid #ddd;font-weight:normal;">직군</th><td style="padding:6px;border:1px solid #ddd;">{{직군}}</td>
+<th style="padding:6px;text-align:left;background:#f5f5f5;border:1px solid #ddd;font-weight:normal;">등급</th><td style="padding:6px;border:1px solid #ddd;">{{등급}}</td>
+</tr>
+<tr>
+<th style="padding:6px;text-align:left;background:#f5f5f5;border:1px solid #ddd;font-weight:normal;">급여 기간</th><td style="padding:6px;border:1px solid #ddd;">{{급여기간}}</td>
+<th style="padding:6px;text-align:left;background:#f5f5f5;border:1px solid #ddd;font-weight:normal;">지급일</th><td style="padding:6px;border:1px solid #ddd;">{{지급일}}</td>
+</tr>
+</table>
+
+<div style="margin-top:17px;font-size:13px;font-weight:bold;">1. 지급 내역</div>
+<table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:11px;line-height:1.6;table-layout:fixed;">
+<tr style="background:#f2f2f2;">
+<th style="width:25%;padding:7px;border:1px solid #ddd;text-align:left;">항목</th>
+<th style="width:43%;padding:7px;border:1px solid #ddd;text-align:left;">산정 내역</th>
+<th style="width:32%;padding:7px;border:1px solid #ddd;text-align:right;">금액</th>
+</tr>
+<tr>
+<td style="padding:7px;border:1px solid #ddd;font-weight:bold;vertical-align:top;">기본급</td>
+<td style="padding:7px;border:1px solid #ddd;color:#666;">월 기본급</td>
+<td style="padding:7px;border:1px solid #ddd;text-align:right;">{{기본급}}</td>
+</tr>
+<tr>
+<td style="padding:7px;border:1px solid #ddd;font-weight:bold;vertical-align:top;">게이트 출동 수당</td>
+<td style="padding:7px;border:1px solid #ddd;color:#666;word-break:break-word;">{{게이트별_수당내역}}</td>
+<td style="padding:7px;border:1px solid #ddd;text-align:right;white-space:pre-line;word-break:break-word;">{{게이트별_수당금액}}</td>
+</tr>
+<tr>
+<td style="padding:7px;border:1px solid #ddd;font-weight:bold;vertical-align:top;">기타 추가 수당</td>
+<td style="padding:7px;border:1px solid #ddd;color:#666;word-break:break-word;">{{추가수당내역}}</td>
+<td style="padding:7px;border:1px solid #ddd;text-align:right;white-space:pre-line;word-break:break-word;">{{추가수당금액}}</td>
+</tr>
+<tr style="background:#f5f5f5;font-weight:bold;">
+<td colspan="2" style="padding:8px;border:1px solid #ddd;">총 지급액</td>
+<td style="padding:8px;border:1px solid #ddd;text-align:right;">{{총지급액}}</td>
+</tr>
+</table>
+
+<div style="margin-top:17px;font-size:13px;font-weight:bold;">2. 공제 및 차감 내역</div>
+<table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:11px;line-height:1.6;table-layout:fixed;">
+<tr style="background:#f2f2f2;">
+<th style="width:25%;padding:7px;border:1px solid #ddd;text-align:left;">항목</th>
+<th style="width:43%;padding:7px;border:1px solid #ddd;text-align:left;">공제 내역</th>
+<th style="width:32%;padding:7px;border:1px solid #ddd;text-align:right;">금액</th>
+</tr>
+<tr>
+<td style="padding:7px;border:1px solid #ddd;font-weight:bold;vertical-align:top;">공제 및 차감</td>
+<td style="padding:7px;border:1px solid #ddd;color:#666;word-break:break-word;">{{차감내역}}</td>
+<td style="padding:7px;border:1px solid #ddd;text-align:right;white-space:pre-line;word-break:break-word;">{{차감금액}}</td>
+</tr>
+<tr style="background:#f5f5f5;font-weight:bold;">
+<td colspan="2" style="padding:8px;border:1px solid #ddd;">총 공제액</td>
+<td style="padding:8px;border:1px solid #ddd;text-align:right;">{{총공제액}}</td>
+</tr>
+</table>
+
+<table style="width:100%;border-collapse:collapse;margin-top:13px;">
+<tr style="background:#eee;">
+<td style="padding:13px;border:1px solid #d5d5d5;">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+<b style="font-size:12px;">최종 실수령액</b>
+<b style="font-size:18px;text-align:right;">{{실수령액}}</b>
+</div>
+</td>
+</tr>
+</table>
+</div>
+
+<!-- 급여 안내 -->
+<div style="margin:0 18px;padding:15px 0;border-top:1px solid #ddd;font-size:12px;line-height:1.9;color:#555;">
+<b style="color:#333;">급여 관련 안내</b><br>
+ㆍ 급여는 상기 지급일에 등록된 급여 계좌로 지급됩니다.<br>
+ㆍ 급여 내역에 오류가 있는 경우 지급일로부터 7일 이내에 정정 요청을 접수해 주시기 바랍니다.<br>
+ㆍ 게이트 출동 및 특수 작전 관련 수당은 작전 기록과 최종 정산 내역을 기준으로 산정됩니다.<br>
+ㆍ 본 급여 명세서는 개인별 인사 정보가 포함된 문서로 외부 유출 및 무단 공유를 금합니다.
+</div>
+
+<!-- 서명 -->
+<div style="margin:0 18px;padding:17px 0 20px;border-top:1px solid #ddd;font-size:12px;line-height:1.8;color:#555;">
+감사합니다.<br>
+<b style="color:#333;">NEMB 인사·재무관리부</b><br>
+National Esper Management Bureau<br>
+Human Resources &amp; Finance Department
+</div>
+
+<!-- 보안 고지 -->
+<div style="margin:0 18px;padding:12px 0;border-top:1px solid #e5e5e5;font-size:10px;line-height:1.7;color:#999;">
+본 메일은 NEMB 내부 임직원을 대상으로 발송된 자동 생성 메일입니다.<br>
+본 메일에 포함된 급여 및 인사 정보는 대외비로 분류되며, 수신자 외 열람을 금합니다.<br>
+© NATIONAL ESPER MANAGEMENT BUREAU. ALL RIGHTS RESERVED.
+</div>
+
+<!-- 화면 하단 -->
+<div style="padding:8px 12px;background:#202a31;border-top:1px solid #46515b;display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:8px;color:#9aabb2;letter-spacing:1px;">
+<span>PROPERTY OF NEMB</span><span>FT-09 · SECURE DEVICE</span>
+</div>
+</div>
+
+<!-- 하단 단말기 -->
+<div style="min-height:13px;padding:5px 9px 0;display:flex;justify-content:space-between;align-items:center;">
+<span style="font-size:6px;color:#65717a;letter-spacing:1.5px;">MILITARY GRADE TERMINAL</span>
+<span style="font-size:6px;color:#65717a;letter-spacing:1px;">MK.IV</span>
+</div>
+
+</div>
+</div>
