@@ -1,0 +1,127 @@
+
+<!-- zello-cast: {"items":[{"name":"날짜와 시간","kind":"text"},{"name":"위치","kind":"text"},{"name":"지금 상태","kind":"text"},{"name":"옷차림","kind":"text"},{"name":"속마음","kind":"text"}],"people":["최은호"]} -->
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+.cw{
+  width:100%;
+  color:#554b48;
+  font:500 12px/1.7 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  letter-spacing:-.02em;
+  -webkit-font-smoothing:antialiased;
+}
+.memo{
+  position:relative;
+  padding:16px 17px 15px;
+  border-radius:3px;
+  background:
+    repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(153,126,119,.13) 28px),
+    #f8f1eb;
+  box-shadow:0 3px 10px rgba(0,0,0,.12),inset 0 0 0 1px rgba(130,105,95,.12);
+  transform:rotate(-.25deg);
+}
+.memo:before{
+  content:"";
+  position:absolute;
+  top:-5px;
+  left:50%;
+  width:62px;
+  height:13px;
+  transform:translateX(-50%) rotate(-2deg);
+  background:rgba(207,177,163,.55);
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:10px;
+  margin-bottom:9px;
+  border-bottom:1px solid rgba(130,105,95,.25);
+}
+.heading{
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.04em;
+  color:#514440;
+}
+.note{
+  font-size:9px;
+  letter-spacing:.12em;
+  color:#a28f85;
+}
+.entry{
+  padding:6px 0 9px;
+  border-bottom:1px dashed rgba(130,105,95,.25);
+}
+.entry:last-child{border-bottom:0;padding-bottom:0}
+.label{
+  display:block;
+  margin-bottom:2px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.12em;
+  color:#aa8e80;
+}
+.value{
+  min-height:20px;
+  color:#554b48;
+  font-size:12px;
+  line-height:1.75;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:0 0 7px;
+  padding:7px 0 10px;
+  border-bottom:1px solid rgba(130,105,95,.2);
+}
+.info-grid .value{font-size:11px}
+.foot{
+  display:flex;
+  justify-content:space-between;
+  margin-top:12px;
+  padding-top:7px;
+  border-top:1px solid rgba(130,105,95,.2);
+  color:#b09c91;
+  font-size:9px;
+  letter-spacing:.08em;
+}
+</style>
+
+<div class="cw">
+  <div class="memo">
+    <div class="top">
+      <span class="heading">최은호의 메모</span>
+      <span class="note">PRIVATE · NOTE</span>
+    </div>
+
+    <div class="info-grid">
+      <div>
+        <span class="label">DATE & TIME / 날짜와 시간</span>
+        <div class="value" data-zello="최은호 날짜와 시간">기록 없음</div>
+      </div>
+      <div>
+        <span class="label">LOCATION / 위치</span>
+        <div class="value" data-zello="최은호 위치">기록 없음</div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <span class="label">CURRENT STATUS / 지금 상태</span>
+      <div class="value" data-zello="최은호 지금 상태">기록 없음</div>
+    </div>
+
+    <div class="entry">
+      <span class="label">OUTFIT / 옷차림</span>
+      <div class="value" data-zello="최은호 옷차림">기록 없음</div>
+    </div>
+
+    <div class="entry">
+      <span class="label">PRIVATE THOUGHT / 속마음</span>
+      <div class="value" data-zello="최은호 속마음">기록 없음</div>
+    </div>
+  </div>
+</div>

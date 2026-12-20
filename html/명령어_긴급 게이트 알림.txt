@@ -1,0 +1,47 @@
+<div style="width:100%;box-sizing:border-box;padding:10px;background:#101114;color:#f0f1f3;font-family:Arial,'Malgun Gothic',sans-serif;border-radius:10px;">
+
+  <div style="width:100%;box-sizing:border-box;background:#191b20;border:1px solid #41454e;border-radius:15px;overflow:hidden;">
+
+    <!-- 단말기 헤더 -->
+    <div style="padding:13px 15px;background:#252830;border-bottom:1px solid #373b44;">
+      <div style="font-size:9px;letter-spacing:2px;color:#c1c6cf;font-weight:bold;">
+        NEMB / EMERGENCY ALERT
+      </div>
+      <div style="font-size:17px;font-weight:bold;color:#f0f1f3;margin-top:5px;">
+        ⚠ 긴급 게이트 알림
+      </div>
+      <div style="font-size:9px;color:#858b96;margin-top:4px;">
+        EMERGENCY NOTIFICATION SYSTEM
+      </div>
+    </div>
+
+    <!-- 재난 정보 -->
+    <div style="padding:13px 15px;">
+      <div style="font-size:11px;color:#c1c6cf;line-height:1.9;">
+{{발생시각}} | {{게이트등급}} | {{발생지역}} | {{현재상태}}
+      </div>
+
+    <div style="padding:0;font-size:8px;line-height:8px;color:#c5c5c5;white-space:nowrap;overflow:hidden;">ㅤ</div>
+
+    <!-- 출동 정보 -->
+    <div style="padding:11px 15px;background:#202229;">
+      <div style="font-size:11px;line-height:1.9;color:#c0c4cc;">
+        <div>출동 부서 | {{출동부서}}</div>
+        <div>게이트 정보 | {{게이트정보}}</div>
+        <div>임무 내용 | {{임무내용}}</div>
+        <div>권장 전력 | {{권장전력}}</div>
+        <div>특이 사항 | {{특이사항}}</div>
+      </div>
+    </div>
+    <div style="padding:0;font-size:8px;line-height:8px;color:#c5c5c5;white-space:nowrap;overflow:hidden;"></div>
+    </div>
+    <!-- 하단 -->
+    <div style="padding:9px 14px;background:#14161a;text-align:center;">
+      <div style="font-size:9px;color:#858b96;letter-spacing:1px;">
+        ※ 출동 대상자는 즉시 센터로 집결하십시오.
+        <br>
+        NEMB EMERGENCY SYSTEM
+      </div>
+    </div>
+  </div>
+</div>

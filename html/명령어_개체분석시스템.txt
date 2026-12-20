@@ -1,0 +1,75 @@
+<div style="width:100%;box-sizing:border-box;padding:10px;background:#101114;color:#f0f1f3;font-family:Arial,'Malgun Gothic',sans-serif;border-radius:10px;">
+
+  <div style="width:100%;box-sizing:border-box;background:#191b20;border:1px solid #41454e;border-radius:15px;overflow:hidden;">
+
+    <!-- 단말기 헤더 -->
+    <div style="padding:13px 15px;background:#252830;border-bottom:1px solid #373b44;">
+      <div style="font-size:9px;letter-spacing:2px;color:#c1c6cf;font-weight:bold;">
+        NEMB / TACTICAL SCANNER
+      </div>
+      <div style="font-size:17px;font-weight:bold;color:#f0f1f3;margin-top:5px;">
+        개체 분석 시스템
+      </div>
+      <div style="font-size:9px;color:#858b96;margin-top:4px;">
+        ENTITY IDENTIFICATION SYSTEM
+      </div>
+    </div>
+
+    <!-- 식별 정보 -->
+    <div style="padding:13px 15px;">
+      <div style="font-size:9px;color:#aeb4bf;letter-spacing:1.5px;font-weight:bold;margin-bottom:8px;">
+        TARGET IDENTIFICATION
+      </div>
+      <div style="font-size:19px;font-weight:bold;color:#ffffff;margin-bottom:7px;">
+
+        {{개체명}}
+      </div>
+      <div style="font-size:11px;color:#c0c4cc;line-height:1.9;">
+        분류 | {{개체분류}}
+        위험 등급 | <span style="color:#e46b72;font-weight:bold;">{{위험등급}}</span>
+        출현 위치 | {{출현위치}}
+      </div>
+    </div>
+    <div style="padding:0;font-size:8px;line-height:8px;color:#c5c5c5;white-space:nowrap;overflow:hidden;">ㅤ</div>
+    <!-- 외형 및 특성 -->
+    <div style="padding:11px 15px;background:#202229;">
+      <div style="font-size:11px;color:#c1c6cf;font-weight:bold;margin-bottom:7px;">
+        ⚪ 개체 특성
+      </div>
+      <div style="font-size:11px;line-height:1.7;color:#c0c4cc;">
+        {{외형및특성}}
+      </div>
+    </div>
+    <div style="padding:0;font-size:8px;line-height:8px;color:#c5c5c5;white-space:nowrap;overflow:hidden;">ㅤ</div>
+    <!-- 전투 정보 -->
+    <div style="padding:11px 15px;">
+      <div style="font-size:11px;color:#c1c6cf;font-weight:bold;margin-bottom:7px;">
+        ⚪ 전투 분석
+      </div>
+      <div style="font-size:11px;line-height:1.7;color:#c0c4cc;">
+        공격 패턴 | {{공격패턴}}
+        취약점 | {{약점}}
+        대응 방식 | {{권장대응}}
+      </div>
+    </div>
+    <div style="padding:0;font-size:8px;line-height:8px;color:#c5c5c5;white-space:nowrap;overflow:hidden;">ㅤ</div>
+    <!-- 대응 -->
+    <div style="padding:11px 15px;background:#202229;">
+      <div style="font-size:11px;color:#c1c6cf;font-weight:bold;margin-bottom:7px;">
+        ⚪ RESPONSE
+      </div>
+      <div style="font-size:11px;line-height:1.7;color:#c0c4cc;">
+        에스퍼 | {{에스퍼대응정보}}
+      </div>
+      <div style="font-size:11px;line-height:1.7;color:#c0c4cc;">
+        가이드 | {{가이드대응정보}}
+      </div>
+    </div>
+    <div style="padding:0;font-size:8px;line-height:8px;color:#c5c5c5;white-space:nowrap;overflow:hidden;">ㅤ</div>
+    <!-- 하단 -->
+    <div style="padding:9px 14px;background:#14161a;text-align:center;">
+      <div style="font-size:9px;color:#858b96;letter-spacing:1px;">NEMB TACTICAL DATABASE · AUTHORIZED PERSONNEL ONLY
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<div style="font-family:'Malgun Gothic',Arial,sans-serif;padding:20px 20px 28px;">
+  <div>
+
+    <div style="padding:0 0 16px;">
+      <div style="font-size:11px;letter-spacing:1.5px;color:#4a6573;font-weight:600;margin-bottom:6px;">NEMB · INTERNAL COMMUNICATION</div>
+      <div style="font-size:22px;font-weight:700;color:#1e2d38;">급여 명세서</div>
+      <div style="font-size:12px;color:#4a6573;margin-top:5px;">NEMB 인사·재무관리부 공식 급여 안내</div>
+    </div>
+
+    <div style="padding:0;font-size:13px;line-height:1.9;color:#3d4f5a;">보낸 사람 |&nbsp;&nbsp;<b>NEMB 인사·재무관리부</b><br>받는 사람 |&nbsp;&nbsp;<b>{{이름}}</b></div><div style="padding:0;font-size:8px;line-height:8px;color:#c5d3da;white-space:nowrap;overflow:hidden;">ㅤ</div>
+
+    <div style="padding:12px 0 8px;font-size:13px;line-height:2;color:#3d4f5a;">
+
+      <div>소속 |&nbsp;&nbsp;{{소속}}</div>
+      <div>직군 |&nbsp;&nbsp;{{직군}}</div>
+      <div>등급 |&nbsp;&nbsp;{{등급}}</div>
+      <div>지급일 |&nbsp;&nbsp;{{지급일}}</div>
+    </div>
+
+    <div style="padding:0;font-size:8px;line-height:8px;color:#c5d3da;white-space:nowrap;overflow:hidden;">ㅤ</div>
+    <div style="padding:18px 0 6px;">
+      <div style="font-size:15px;font-weight:700;color:#1e2d38;margin-bottom:10px;">▪️기본급</div>
+      <div style="background:#f7f9fa;border-radius:6px;padding:13px 16px;font-size:13px;color:#5c6f7a;">월 기본급&nbsp;&nbsp;<b>{{기본급}}</b></div>
+    </div>
+
+    <div style="padding:18px 0 6px;">
+      <div style="font-size:15px;font-weight:700;color:#1e2d38;margin-bottom:10px;">▪️게이트 출동 수당</div>
+      <div style="background:#f7f9fa;border-radius:6px;padding:13px 16px;font-size:13px;line-height:1.7;color:#4a5d68;">{{게이트별_수당내역}}</div>
+    </div>
+
+    <div style="padding:18px 0 6px;">
+      <div style="font-size:15px;font-weight:700;color:#1e2d38;margin-bottom:10px;">▪️추가수당</div>
+      <div style="background:#f7f9fa;border-radius:6px;padding:13px 16px;font-size:13px;line-height:1.7;color:#4a5d68;">{{추가수당내역}}</div>
+    </div>
+
+    <div style="padding:18px 0 6px;">
+      <div style="font-size:15px;font-weight:700;color:#1e2d38;margin-bottom:10px;">▪️손실액</div>
+      <div style="background:#fdf6f6;border-radius:6px;padding:13px 16px;font-size:13px;line-height:1.7;color:#7a5c5f;">{{차감내역}}</div>
+    </div>
+
+    <div style="padding:0;font-size:8px;line-height:8px;color:#c5d3da;white-space:nowrap;overflow:hidden;">ㅤ</div>
+
+    <div style="padding:12px 0 0;font-size:16px;font-weight:700;color:#1e4a45;">실수령액 |&nbsp;&nbsp;<span style="font-size:22px;color:#1a6b63;">{{실수령액}}</span></div>
+
+    <div style="padding:14px 0 0;font-size:11px;color:#8a9ba4;line-height:1.6;">본 메일은 NEMB 인사·재무관리부에서 발송한 공식 급여 안내입니다. 문의는 인사·재무관리부로 연락 바랍니다.</div>
+
+  </div>
+</div>

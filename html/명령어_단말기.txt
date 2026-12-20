@@ -1,0 +1,62 @@
+<div style="width:100%;box-sizing:border-box;padding:10px;background:#101114;color:#f0f1f3;font-family:Arial,'Malgun Gothic',sans-serif;border-radius:10px;">
+
+  <div style="width:100%;box-sizing:border-box;background:#191b20;border:1px solid #41454e;border-radius:15px;overflow:hidden;">
+
+    <!-- 단말기 헤더 -->
+    <div style="padding:13px 15px;background:#252830;border-bottom:1px solid #373b44;">
+      <div style="font-size:9px;letter-spacing:2px;color:#c1c6cf;font-weight:bold;">
+        NEMB / TACTICAL NOTIFICATION
+      </div>
+      <div style="font-size:17px;font-weight:bold;color:#f0f1f3;margin-top:5px;">
+        단말기 호출 알림
+      </div>
+      <div style="font-size:9px;color:#858b96;margin-top:4px;">
+        CENTRAL COMMAND SYSTEM
+      </div>
+    </div>
+
+    <!-- 발신 정보 -->
+    <div style="padding:13px 15px;">
+      <div style="font-size:9px;color:#9ba1ac;letter-spacing:1.5px;font-weight:bold;margin-bottom:8px;">
+        INCOMING NOTIFICATION
+      </div>
+      <div style="font-size:16px;font-weight:bold;color:#ffffff;">
+        {{발신부서}}
+      </div>
+      <div style="margin-top:9px;">
+        <span style="display:inline-block;padding:4px 9px;background:#d45b6220;border:1px solid #d45b6280;border-radius:4px;color:#f08086;font-size:10px;font-weight:bold;">
+          {{긴급도}}
+        </span>
+      </div>
+    </div>
+
+    <div style="height:1px;background:#373b44;margin:0 15px;"></div>
+
+    <!-- 호출 내용 -->
+    <div style="padding:13px 15px;background:#202229;">
+      <div style="font-size:10px;color:#c1c6cf;font-weight:bold;letter-spacing:1.5px;margin-bottom:9px;">
+        CALL MESSAGE
+      </div>
+      <div style="font-size:15px;font-weight:bold;color:#ffffff;margin-bottom:8px;line-height:1.5;">
+        {{호출사유}}
+      </div>
+      <div style="font-size:11px;line-height:1.8;color:#c0c4cc;">
+        {{호출내용 및 지시사항}}
+      </div>
+    </div>
+
+    <!-- 호출 정보 -->
+    <div style="padding:12px 15px;">
+      <div style="font-size:10px;color:#9ba1ac;line-height:2;">
+        호출 장소 | <span style="color:#e0e2e7;font-weight:bold;">{{호출장소}}</span>
+        수신 대상 | <span style="color:#e0e2e7;font-weight:bold;">{{user}}</span>
+      </div>
+    </div>
+
+    <!-- 하단 -->
+    <div style="padding:9px 14px;background:#14161a;text-align:center;border-top:1px solid #30343c;">
+      <div style="font-size:9px;color:#747b86;letter-spacing:1px;">NEMB · AUTHORIZED PERSONNEL ONLY
+      </div>
+    </div>
+  </div>
+</div>
